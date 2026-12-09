@@ -6,15 +6,16 @@ interface Props {
   alt: string;
   size?: "sm" | "md" | "lg" | "xl";
   className?: string;
+  transitionName: string;
 }
 
-const { src, alt, size = "md", className = "" } = Astro.props;
+const { src, alt, size = "md", className = "", transitionName } = Astro.props;
 
 const imageWidths = {
   sm: 48,
   md: 64,
   lg: 96,
-  xl: 128,
+  xl: 224,
 };
 ---
 
@@ -23,6 +24,7 @@ const imageWidths = {
   alt={alt}
   width={imageWidths[size]}
   densities={[1, 2]}
+  transition:name={transitionName}
   class={`
 		border-2 border-border 
 		h-auto
