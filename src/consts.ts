@@ -2,7 +2,7 @@
 // You can import this data from anywhere in your site by using the `import` keyword.
 
 export const SITE_TITLE = "TechSquidTV";
-export const SITE_TAGLINE_LINES = [
+const SITE_TAGLINE_LINES = [
   "Curious developer and content creator",
   "sharing deep dives into code and obscure technology.",
 ] as const;
