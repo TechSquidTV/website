@@ -25,20 +25,18 @@ const pageDescription = `Connect with ${PERSONAL_INFO.name} (${PERSONAL_INFO.use
   </PageHeader>
 
   <nav class="border-border border-t" aria-label="Social profiles">
-    {
-      SOCIAL_LINKS.map((social) => (
-        <a
-          href={social.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="border-border text-foreground hover:text-primary flex items-center gap-3 border-b py-4 no-underline transition-colors"
-        >
-          <Icon name={social.icon} size={18} class="text-muted-foreground" />
-          <span class="font-medium">{social.name}</span>
-          <span class="text-muted-foreground ml-auto text-sm">Visit →</span>
-        </a>
-      ))
-    }
+    {SOCIAL_LINKS.map((social) => (
+      <a
+        href={social.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="border-border text-foreground hover:text-primary flex items-center gap-3 border-b py-4 no-underline transition-colors"
+      >
+        <Icon name={social.icon} size={18} class="text-muted-foreground" />
+        <span class="font-medium">{social.name}</span>
+        <span class="text-muted-foreground ml-auto text-sm">Visit →</span>
+      </a>
+    ))}
   </nav>
 
   <NewsletterCallout

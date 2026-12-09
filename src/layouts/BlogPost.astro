@@ -11,6 +11,7 @@ import Footer from "@/components/Footer.astro";
 import FormattedDate from "@/components/FormattedDate.astro";
 import Header from "@/components/Header.astro";
 import ReadingTimeDisplay from "@/components/ReadingTimeDisplay.astro";
+import ScrollBlur from "@/components/ScrollBlur.astro";
 import BlogComments from "@/components/BlogComments.astro";
 import { PERSONAL_INFO, SITE_TITLE } from "@/consts";
 import { OPEN_GRAPH_IMAGE_EXTENSION } from "@/lib/open-graph-theme";
@@ -95,22 +96,20 @@ const githubEditUrl = `https://github.com/TechSquidTV/website/edit/main/${source
         itemtype="https://schema.org/BlogPosting"
       >
         <div class="prose prose-lg text-text-secondary">
-          {
-            heroImage && (
-              <Image
-                width={1440}
-                height={720}
-                src={heroImage}
-                alt={heroImageAlt || title}
-                layout="constrained"
-                sizes="(min-width: 768px) 720px, (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)"
-                loading="eager"
-                fetchpriority="high"
-                class="mb-10 h-auto w-full"
-                transition:name={`hero-${blogSlug}`}
-              />
-            )
-          }
+          {heroImage && (
+            <Image
+              width={1440}
+              height={720}
+              src={heroImage}
+              alt={heroImageAlt || title}
+              layout="constrained"
+              sizes="(min-width: 768px) 720px, (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)"
+              loading="eager"
+              fetchpriority="high"
+              class="mb-10 h-auto w-full"
+              transition:name={`hero-${blogSlug}`}
+            />
+          )}
           <header class="mb-10">
             <h1
               class="text-text-primary mb-0 text-4xl leading-tight font-bold md:text-5xl"
@@ -119,9 +118,7 @@ const githubEditUrl = `https://github.com/TechSquidTV/website/edit/main/${source
               {title}
             </h1>
             <div class="mt-4 flex items-start gap-4">
-              <div
-                class="text-text-muted flex flex-wrap items-center gap-x-2 gap-y-1 text-sm"
-              >
+              <div class="text-text-muted flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
                 <span
                   itemprop="author"
                   itemscope
@@ -134,8 +131,9 @@ const githubEditUrl = `https://github.com/TechSquidTV/website/edit/main/${source
                     href="/about/"
                     rel="author"
                     class="hover:text-text-primary transition-colors"
-                    ><span itemprop="name">{PERSONAL_INFO.name}</span></a
                   >
+                    <span itemprop="name">{PERSONAL_INFO.name}</span>
+                  </a>
                 </span>
                 <time
                   itemprop="datePublished"
@@ -145,33 +143,29 @@ const githubEditUrl = `https://github.com/TechSquidTV/website/edit/main/${source
                   <Icon name="event" size={14} aria-hidden="true" />
                   <FormattedDate date={publishDate} />
                 </time>
-                {
-                  readingTime?.minutesRead && (
-                    <span class="inline-flex items-center gap-1">
-                      <Icon name="schedule" size={14} aria-hidden="true" />
-                      <ReadingTimeDisplay
-                        minutesRead={readingTime.minutesRead}
-                        wordCount={readingTime.wordCount}
-                        className="text-sm"
-                      />
+                {readingTime?.minutesRead && (
+                  <span class="inline-flex items-center gap-1">
+                    <Icon name="schedule" size={14} aria-hidden="true" />
+                    <ReadingTimeDisplay
+                      minutesRead={readingTime.minutesRead}
+                      wordCount={readingTime.wordCount}
+                      className="text-sm"
+                    />
+                  </span>
+                )}
+                {updatedDate && (
+                  <>
+                    <span>
+                      Updated{" "}
+                      <time
+                        itemprop="dateModified"
+                        datetime={updatedDate.toISOString()}
+                      >
+                        <FormattedDate date={updatedDate} />
+                      </time>
                     </span>
-                  )
-                }
-                {
-                  updatedDate && (
-                    <>
-                      <span>
-                        Updated{" "}
-                        <time
-                          itemprop="dateModified"
-                          datetime={updatedDate.toISOString()}
-                        >
-                          <FormattedDate date={updatedDate} />
-                        </time>
-                      </span>
-                    </>
-                  )
-                }
+                  </>
+                )}
               </div>
               <a
                 href="/rss.xml"
@@ -185,24 +179,22 @@ const githubEditUrl = `https://github.com/TechSquidTV/website/edit/main/${source
               </a>
             </div>
 
-            {
-              tags && tags.length > 0 && (
-                <nav
-                  class="mt-4 flex flex-wrap gap-x-3 gap-y-1"
-                  aria-label="Tags"
-                >
-                  {tags.map((tag) => (
-                    <a
-                      href={`/blog/tags/${tag}/`}
-                      rel="tag"
-                      class="text-muted-foreground hover:text-foreground text-sm no-underline transition-colors"
-                    >
-                      #{tag}
-                    </a>
-                  ))}
-                </nav>
-              )
-            }
+            {tags && tags.length > 0 && (
+              <nav
+                class="mt-4 flex flex-wrap gap-x-3 gap-y-1"
+                aria-label="Tags"
+              >
+                {tags.map((tag) => (
+                  <a
+                    href={`/blog/tags/${tag}/`}
+                    rel="tag"
+                    class="text-muted-foreground hover:text-foreground text-sm no-underline transition-colors"
+                  >
+                    #{tag}
+                  </a>
+                ))}
+              </nav>
+            )}
             <link itemprop="url" href={Astro.url.href} />
           </header>
 
@@ -233,6 +225,7 @@ const githubEditUrl = `https://github.com/TechSquidTV/website/edit/main/${source
       </article>
     </main>
     <Footer />
+    <ScrollBlur />
     <BlogImageLightbox />
   </body>
 </html>

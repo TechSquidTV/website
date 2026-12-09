@@ -27,7 +27,9 @@ const makerPosts = (await getPublishedPosts(true)).filter((post) =>
   variant="immersive"
 >
   <div class="lab-page dark">
-    <a href="#lab-content" class="lab-skip-link">Skip to lab content</a>
+    <a href="#lab-content" class="lab-skip-link">
+      Skip to lab content
+    </a>
 
     <header class="lab-masthead">
       <div class="lab-shell lab-masthead-inner">
@@ -37,7 +39,9 @@ const makerPosts = (await getPublishedPosts(true)).filter((post) =>
         </a>
 
         <div class="lab-path" aria-hidden="true">
-          <span>~/lab</span><span>/</span><strong>hive76</strong>
+          <span>~/lab</span>
+          <span>/</span>
+          <strong>hive76</strong>
         </div>
 
         <a
@@ -71,7 +75,9 @@ const makerPosts = (await getPublishedPosts(true)).filter((post) =>
               MEMBER DESK / PHILADELPHIA
             </div>
             <h1 id="lab-title">
-              <span><span class="lab-title-brand">TechSquidTV</span> Lab</span>
+              <span>
+                <span class="lab-title-brand">TechSquidTV</span> Lab
+              </span>
               <em>// Hive76</em>
             </h1>
             <p class="lab-hero-intro">
@@ -83,7 +89,9 @@ const makerPosts = (await getPublishedPosts(true)).filter((post) =>
               <a href="#current-build" class="lab-button lab-button-primary">
                 ENTER THE LAB <span aria-hidden="true">↓</span>
               </a>
-              <a href="#maker-logs" class="lab-text-link">READ THE LOGS</a>
+              <a href="#maker-logs" class="lab-text-link">
+                READ THE LOGS
+              </a>
             </div>
           </div>
         </div>
@@ -110,7 +118,11 @@ const makerPosts = (await getPublishedPosts(true)).filter((post) =>
                   </div>
                   <div class="lab-cassette-label">
                     <span>TECHSQUIDTV LAB</span>
-                    <strong>TAPE<br />CLEANER</strong>
+                    <strong>
+                      TAPE
+                      <br />
+                      CLEANER
+                    </strong>
                     <span>PROJECT / 001</span>
                   </div>
                   <div class="lab-cassette-window">
@@ -192,91 +204,91 @@ const makerPosts = (await getPublishedPosts(true)).filter((post) =>
         aria-labelledby="maker-logs-title"
       >
         <div class="lab-shell">
-          <h2 id="maker-logs-title" class="sr-only">Maker logs</h2>
+          <h2 id="maker-logs-title" class="sr-only">
+            Maker logs
+          </h2>
 
-          {
-            makerPosts.length > 0 ? (
-              <div class="lab-log-list">
-                {makerPosts.map((post, index) => {
-                  const slug = post.data.slug || post.id;
-                  const isBeeper = slug === beeperSlug;
+          {makerPosts.length > 0 ? (
+            <div class="lab-log-list">
+              {makerPosts.map((post, index) => {
+                const slug = post.data.slug || post.id;
+                const isBeeper = slug === beeperSlug;
 
-                  return (
-                    <article class="lab-log-card">
-                      <div class="lab-log-media">
-                        {isBeeper ? (
-                          <div class="lab-video-shell" data-video-shell>
-                            <video
-                              muted
-                              loop
-                              playsinline
-                              preload="metadata"
-                              poster={post.data.heroImage?.src}
-                              data-lab-video
-                            >
-                              <source
-                                src="/assets/beeper-fusion360-track.webm"
-                                type="video/webm"
-                              />
-                            </video>
-                            <button
-                              type="button"
-                              class="lab-video-toggle"
-                              aria-label="Play project video"
-                              data-video-toggle
-                            >
-                              <span data-video-toggle-label>PLAY MOTION</span>
-                            </button>
-                          </div>
-                        ) : (
-                          <a
-                            href={`/blog/${slug}/`}
-                            aria-label={`Read ${post.data.title}`}
+                return (
+                  <article class="lab-log-card">
+                    <div class="lab-log-media">
+                      {isBeeper ? (
+                        <div class="lab-video-shell" data-video-shell>
+                          <video
+                            muted
+                            loop
+                            playsinline
+                            preload="metadata"
+                            poster={post.data.heroImage?.src}
+                            data-lab-video
                           >
-                            {post.data.heroImage ? (
-                              <Image
-                                src={post.data.heroImage}
-                                alt={post.data.heroImageAlt ?? ""}
-                                widths={[640, 960, 1280]}
-                                sizes="(min-width: 900px) 58vw, 100vw"
-                                loading={index === 0 ? "eager" : "lazy"}
-                              />
-                            ) : (
-                              <div class="lab-log-media-fallback">
-                                MAKER_LOG / {String(index + 1).padStart(2, "0")}
-                              </div>
-                            )}
-                          </a>
-                        )}
-                      </div>
-
-                      <div class="lab-log-copy">
-                        <div class="lab-log-meta">
-                          <span>MAKER LOG</span>
-                          <FormattedDate date={post.data.publishDate} />
+                            <source
+                              src="/assets/beeper-fusion360-track.webm"
+                              type="video/webm"
+                            />
+                          </video>
+                          <button
+                            type="button"
+                            class="lab-video-toggle"
+                            aria-label="Play project video"
+                            data-video-toggle
+                          >
+                            <span data-video-toggle-label>PLAY MOTION</span>
+                          </button>
                         </div>
-                        <h3>
-                          <a href={`/blog/${slug}/`}>{post.data.title}</a>
-                        </h3>
-                        <p>{post.data.description}</p>
+                      ) : (
                         <a
                           href={`/blog/${slug}/`}
-                          class="lab-button lab-button-small"
+                          aria-label={`Read ${post.data.title}`}
                         >
-                          OPEN BUILD LOG <span aria-hidden="true">→</span>
+                          {post.data.heroImage ? (
+                            <Image
+                              src={post.data.heroImage}
+                              alt={post.data.heroImageAlt ?? ""}
+                              widths={[640, 960, 1280]}
+                              sizes="(min-width: 900px) 58vw, 100vw"
+                              loading={index === 0 ? "eager" : "lazy"}
+                            />
+                          ) : (
+                            <div class="lab-log-media-fallback">
+                              MAKER_LOG / {String(index + 1).padStart(2, "0")}
+                            </div>
+                          )}
                         </a>
+                      )}
+                    </div>
+
+                    <div class="lab-log-copy">
+                      <div class="lab-log-meta">
+                        <span>MAKER LOG</span>
+                        <FormattedDate date={post.data.publishDate} />
                       </div>
-                    </article>
-                  );
-                })}
-              </div>
-            ) : (
-              <div class="lab-empty-log">
-                <span>NO_LOG_FILES_FOUND</span>
-                <p>The first maker log is still being assembled.</p>
-              </div>
-            )
-          }
+                      <h3>
+                        <a href={`/blog/${slug}/`}>{post.data.title}</a>
+                      </h3>
+                      <p>{post.data.description}</p>
+                      <a
+                        href={`/blog/${slug}/`}
+                        class="lab-button lab-button-small"
+                      >
+                        OPEN BUILD LOG <span aria-hidden="true">→</span>
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          ) : (
+            <div class="lab-empty-log">
+              <span>NO_LOG_FILES_FOUND</span>
+              <p>The first maker log is still being assembled.</p>
+            </div>
+          )}
           <a href="/blog/tags/maker/" class="lab-text-link lab-log-archive">
             ALL MAKER LOGS <span aria-hidden="true">→</span>
           </a>

@@ -53,27 +53,25 @@ const allClasses = `
 `.trim();
 ---
 
-{
-  href ? (
-    <a
-      href={href}
-      target={target}
-      class={allClasses}
-      aria-disabled={disabled}
-      data-sentry-cta={sentryCta}
-      data-sentry-cta-placement={sentryCtaPlacement}
-    >
-      <slot />
-    </a>
-  ) : (
-    <button
-      type={type}
-      disabled={disabled}
-      class={allClasses}
-      data-sentry-cta={sentryCta}
-      data-sentry-cta-placement={sentryCtaPlacement}
-    >
-      <slot />
-    </button>
-  )
-}
+{href ? (
+  <a
+    href={href}
+    target={target}
+    class={allClasses}
+    aria-disabled={disabled}
+    data-sentry-cta={sentryCta}
+    data-sentry-cta-placement={sentryCtaPlacement}
+  >
+    <slot />
+  </a>
+) : (
+  <button
+    type={type}
+    disabled={disabled}
+    class={allClasses}
+    data-sentry-cta={sentryCta}
+    data-sentry-cta-placement={sentryCtaPlacement}
+  >
+    <slot />
+  </button>
+)}

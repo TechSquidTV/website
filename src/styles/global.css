@@ -66,7 +66,6 @@
   --text-content-xs: 0.88rem;
   --text-content-compact: 0.935rem;
   --text-ui-micro: 0.77rem;
-  --radius: 0.6875rem;
   --tracking-normal: 0em;
   --tracking-caps-sm: calc(var(--tracking-normal) + 0.12em);
   --tracking-caps-md: calc(var(--tracking-normal) + 0.14em);
@@ -185,10 +184,6 @@
   --color-divider: var(--site-divider);
   --font-sans: var(--font-ui);
   --font-mono: var(--font-mono);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
   --text-ui-label: 0.75625rem;
   --text-ui-label--line-height: calc(1 / 0.75625);
 }
@@ -245,7 +240,7 @@
 
 @layer components {
   .skip-link {
-    @apply bg-background text-foreground fixed top-2 left-2 z-[100] -translate-y-24 rounded-md border px-4 py-2 no-underline focus:translate-y-0;
+    @apply bg-background text-foreground fixed top-2 left-2 z-[100] -translate-y-24 border px-4 py-2 no-underline focus:translate-y-0;
   }
 
   #main-content {
@@ -585,7 +580,6 @@
   pointer-events: none;
   visibility: hidden;
   background: var(--popover);
-  border-radius: var(--radius-sm);
   box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
   opacity: 0;
   transform: translate(-50%, 0.25rem);
@@ -640,7 +634,6 @@
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  border-radius: calc(var(--radius) + 2px);
   box-shadow: 0 24px 80px rgb(0 0 0 / 35%);
 }
 
@@ -665,7 +658,6 @@
   cursor: pointer;
   background: rgb(0 0 0 / 35%);
   border: 1px solid rgb(255 255 255 / 35%);
-  border-radius: 999px;
   place-items: center;
 }
 

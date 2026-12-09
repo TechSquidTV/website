@@ -75,116 +75,110 @@ const builtInExamples = [
   data-show-visualization={showVisualization}
   data-examples={JSON.stringify(builtInExamples)}
 >
-  {
-    showInput && (
-      <div class="rtttl-input-section">
-        <h3 class="rtttl-title">{title}</h3>
+  {showInput && (
+    <div class="rtttl-input-section">
+      <h3 class="rtttl-title">{title}</h3>
 
-        <div class="rtttl-input-group">
-          <label class="rtttl-label" for={exampleSelectId}>
-            Choose a ringtone
-          </label>
-          <div class="rtttl-select-wrapper">
-            <select id={exampleSelectId} class="rtttl-select">
-              <option value="">-- Select an example --</option>
-              {builtInExamples.map((example) => (
-                <option
-                  value={example.rtttl}
-                  selected={rtttl.trim() === example.rtttl}
-                >
-                  {example.name}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        <div class="rtttl-input-group">
-          <label class="rtttl-label" for={rtttlInputId}>
-            RTTTL sequence
-          </label>
-          <textarea
-            id={rtttlInputId}
-            class="rtttl-textarea"
-            placeholder="Enter RTTTL string (e.g., Nokia:d=4,o=5,b=125:8e6,8d6,8f#,8g#...)"
-            rows="3"
-            data-rtttl-content={rtttl}
-          />
+      <div class="rtttl-input-group">
+        <label class="rtttl-label" for={exampleSelectId}>
+          Choose a ringtone
+        </label>
+        <div class="rtttl-select-wrapper">
+          <select id={exampleSelectId} class="rtttl-select">
+            <option value="">-- Select an example --</option>
+            {builtInExamples.map((example) => (
+              <option
+                value={example.rtttl}
+                selected={rtttl.trim() === example.rtttl}
+              >
+                {example.name}
+              </option>
+            ))}
+          </select>
         </div>
       </div>
-    )
-  }
 
-  {
-    showControls && (
-      <div class="rtttl-controls">
-        {!showInput && <h3 class="rtttl-title">{title}</h3>}
-        <div class="rtttl-button-group">
-          <button type="button" class="rtttl-btn rtttl-play" data-action="play">
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M8 5v14l11-7z" />
-            </svg>
-            Play
-          </button>
-          <button
-            type="button"
-            class="rtttl-btn rtttl-pause"
-            data-action="pause"
-            disabled
+      <div class="rtttl-input-group">
+        <label class="rtttl-label" for={rtttlInputId}>
+          RTTTL sequence
+        </label>
+        <textarea
+          id={rtttlInputId}
+          class="rtttl-textarea"
+          placeholder="Enter RTTTL string (e.g., Nokia:d=4,o=5,b=125:8e6,8d6,8f#,8g#...)"
+          rows="3"
+          data-rtttl-content={rtttl}
+        />
+      </div>
+    </div>
+  )}
+
+  {showControls && (
+    <div class="rtttl-controls">
+      {!showInput && <h3 class="rtttl-title">{title}</h3>}
+      <div class="rtttl-button-group">
+        <button type="button" class="rtttl-btn rtttl-play" data-action="play">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
           >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
-            </svg>
-            Pause
-          </button>
-          <button
-            type="button"
-            class="rtttl-btn rtttl-stop"
-            data-action="stop"
-            disabled
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          Play
+        </button>
+        <button
+          type="button"
+          class="rtttl-btn rtttl-pause"
+          data-action="pause"
+          disabled
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
           >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M6 6h12v12H6z" />
-            </svg>
-            Stop
-          </button>
-        </div>
-        <div class="rtttl-progress">
-          <div class="rtttl-progress-bar" />
-        </div>
-        <div class="rtttl-time">
-          <span class="rtttl-current-time">0:00</span>
-          <span class="rtttl-total-time">0:00</span>
-        </div>
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+          </svg>
+          Pause
+        </button>
+        <button
+          type="button"
+          class="rtttl-btn rtttl-stop"
+          data-action="stop"
+          disabled
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M6 6h12v12H6z" />
+          </svg>
+          Stop
+        </button>
       </div>
-    )
-  }
+      <div class="rtttl-progress">
+        <div class="rtttl-progress-bar" />
+      </div>
+      <div class="rtttl-time">
+        <span class="rtttl-current-time">0:00</span>
+        <span class="rtttl-total-time">0:00</span>
+      </div>
+    </div>
+  )}
 
-  {
-    showVisualization && (
-      <div class="rtttl-visualization">
-        <canvas class="rtttl-canvas" width="400" height="100" />
-      </div>
-    )
-  }
+  {showVisualization && (
+    <div class="rtttl-visualization">
+      <canvas class="rtttl-canvas" width="400" height="100" />
+    </div>
+  )}
 
   <div
     class="rtttl-status"

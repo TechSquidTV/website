@@ -79,20 +79,14 @@ if (import.meta.env.PROD) {
     >
       {SITE_TAGLINE_LINES[0]}
     </h1>
-    <p
-      class="text-muted-foreground mx-auto mt-5 max-w-xl text-lg leading-8 first-letter:uppercase"
-    >
+    <p class="text-muted-foreground mx-auto mt-5 max-w-xl text-lg leading-8 first-letter:uppercase">
       {SITE_TAGLINE_LINES[1]}
     </p>
-    <div
-      class="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-4"
-    >
-      <Button href="/blog/"
-        >Explore the blog <span aria-hidden="true">→</span></Button
-      >
-      <NewsletterLink
-        className="focus-ring text-muted-foreground hover:text-foreground inline-flex items-center gap-2 py-3 text-sm font-medium no-underline transition-colors"
-      >
+    <div class="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
+      <Button href="/blog/">
+        Explore the blog <span aria-hidden="true">→</span>
+      </Button>
+      <NewsletterLink className="focus-ring text-muted-foreground hover:text-foreground inline-flex items-center gap-2 py-3 text-sm font-medium no-underline transition-colors">
         <Icon name="email" size={17} aria-hidden="true" />
         Get the newsletter <span aria-hidden="true">→</span>
       </NewsletterLink>
@@ -122,17 +116,15 @@ if (import.meta.env.PROD) {
     >
       {latestVideo.title}
     </h2>
-    {
-      latestVideo.published && (
-        <p class="text-muted-foreground mb-6 text-sm">
-          {new Intl.DateTimeFormat("en-US", {
-            year: "numeric",
-            month: "short",
-            day: "numeric",
-          }).format(latestVideo.published)}
-        </p>
-      )
-    }
+    {latestVideo.published && (
+      <p class="text-muted-foreground mb-6 text-sm">
+        {new Intl.DateTimeFormat("en-US", {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+        }).format(latestVideo.published)}
+      </p>
+    )}
     <div class="border-border content-block overflow-hidden border">
       <YouTube
         id={latestVideo.id}

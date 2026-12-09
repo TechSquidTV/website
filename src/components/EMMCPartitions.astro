@@ -48,39 +48,35 @@ const descriptionId = `emmc-description-${crypto.randomUUID()}`;
   <h3>eMMC Partitions</h3>
   <figure>
     <div class="emmc-layout">
-      {
-        regions.map((region, index) => (
-          <button
-            type="button"
-            class:list={["emmc-region", region.pattern]}
-            data-region
-            data-region-name={region.name}
-            aria-pressed={index === 0}
-            aria-describedby={`${descriptionId}-${region.device}`}
-          >
-            <span class="emmc-label">
-              <strong>{region.name}</strong>
-              <span>{region.size}</span>
-            </span>
-          </button>
-        ))
-      }
+      {regions.map((region, index) => (
+        <button
+          type="button"
+          class:list={["emmc-region", region.pattern]}
+          data-region
+          data-region-name={region.name}
+          aria-pressed={index === 0}
+          aria-describedby={`${descriptionId}-${region.device}`}
+        >
+          <span class="emmc-label">
+            <strong>{region.name}</strong>
+            <span>{region.size}</span>
+          </span>
+        </button>
+      ))}
     </div>
     <div class="emmc-access">
-      {
-        regions.map((region, index) => (
-          <span
-            class="emmc-device"
-            data-device
-            data-active={index === 0 ? "" : undefined}
-          >
-            {region.device}
-          </span>
-        ))
-      }
+      {regions.map((region, index) => (
+        <span
+          class="emmc-device"
+          data-device
+          data-active={index === 0 ? "" : undefined}
+        >
+          {region.device}
+        </span>
+      ))}
       <span class="emmc-raw">Raw block access</span>
-      <span class="emmc-auth"
-        ><svg
+      <span class="emmc-auth">
+        <svg
           width="12"
           height="12"
           viewBox="0 0 24 24"
@@ -88,23 +84,23 @@ const descriptionId = `emmc-description-${crypto.randomUUID()}`;
           stroke="currentColor"
           stroke-width="1.5"
           aria-hidden="true"
-          ><rect x="5" y="10" width="14" height="11" rx="2"></rect><path
-            d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg
-        >Authenticated protocol</span
-      >
+        >
+          <rect x="5" y="10" width="14" height="11" rx="2"></rect>
+          <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+        </svg>
+        Authenticated protocol
+      </span>
     </div>
     <div class="emmc-description">
-      {
-        regions.map((region, index) => (
-          <p
-            id={`${descriptionId}-${region.device}`}
-            data-description
-            aria-hidden={index !== 0}
-          >
-            <strong>{region.name}:</strong> {region.description}
-          </p>
-        ))
-      }
+      {regions.map((region, index) => (
+        <p
+          id={`${descriptionId}-${region.device}`}
+          data-description
+          aria-hidden={index !== 0}
+        >
+          <strong>{region.name}:</strong> {region.description}
+        </p>
+      ))}
     </div>
   </figure>
 </emmc-partitions>

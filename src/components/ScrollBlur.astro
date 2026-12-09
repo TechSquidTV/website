@@ -1,0 +1,118 @@
+<scroll-blur aria-hidden="true">
+  <svg width="0" height="0" focusable="false">
+    <defs>
+      <filter id="scroll-blur-filter" color-interpolation-filters="sRGB">
+        <feGaussianBlur stdDeviation="0" edgeMode="duplicate"></feGaussianBlur>
+      </filter>
+    </defs>
+  </svg>
+</scroll-blur>
+
+<script>
+  const maxHeight = 56;
+  const maxBlur = 10;
+  const fadeDistance = 96;
+
+  class ScrollBlur extends HTMLElement {
+    private frame = 0;
+    private strength: number | undefined;
+    private lastFrameTime = 0;
+    private readonly motion = matchMedia("(prefers-reduced-motion: reduce)");
+    private readonly resizeObserver = new ResizeObserver(() => this.schedule());
+    private gaussianBlur: SVGFEGaussianBlurElement | null = null;
+
+    connectedCallback() {
+      // Some engines accept url() in backdrop-filter without rendering it.
+      if (
+        "userAgentData" in navigator &&
+        CSS.supports("backdrop-filter", 'url("#scroll-blur-filter")')
+      ) {
+        this.gaussianBlur = this.querySelector("feGaussianBlur");
+        this.toggleAttribute("data-svg-blur", this.gaussianBlur !== null);
+      }
+      this.resizeObserver.observe(document.body);
+      window.addEventListener("scroll", this.schedule, { passive: true });
+      window.addEventListener("resize", this.schedule);
+      this.motion.addEventListener("change", this.schedule);
+      this.schedule();
+    }
+
+    disconnectedCallback() {
+      this.resizeObserver.disconnect();
+      window.removeEventListener("scroll", this.schedule);
+      window.removeEventListener("resize", this.schedule);
+      this.motion.removeEventListener("change", this.schedule);
+      cancelAnimationFrame(this.frame);
+      this.frame = 0;
+      this.strength = undefined;
+    }
+
+    private schedule = () => {
+      if (this.frame === 0) {
+        this.lastFrameTime = performance.now();
+        this.frame = requestAnimationFrame(this.update);
+      }
+    };
+
+    private update = (time: number) => {
+      const root = document.scrollingElement ?? document.documentElement;
+      const remaining =
+        root.scrollHeight - root.clientHeight - Math.max(0, window.scrollY);
+      const target = Math.min(Math.max(0, remaining - 1) / fadeDistance, 1);
+      const elapsed = Math.max(1, time - this.lastFrameTime);
+      const easing = 1 - Math.exp(-elapsed / 36);
+      let strength = target;
+
+      if (this.strength !== undefined && !this.motion.matches) {
+        const next = this.strength + (target - this.strength) * easing;
+        strength = Math.abs(target - next) < 0.005 ? target : next;
+      }
+
+      if (strength !== this.strength) {
+        const blur = (maxBlur * strength).toFixed(2);
+        this.style.setProperty(
+          "--scroll-blur-height",
+          `${maxHeight * strength}px`,
+        );
+        this.style.setProperty("--scroll-blur-radius", `${blur}px`);
+        this.gaussianBlur?.setAttribute("stdDeviation", blur);
+        this.strength = strength;
+      }
+
+      this.lastFrameTime = time;
+      this.frame = strength === target ? 0 : requestAnimationFrame(this.update);
+    };
+  }
+
+  if (!customElements.get("scroll-blur")) {
+    customElements.define("scroll-blur", ScrollBlur);
+  }
+</script>
+
+<style>
+  scroll-blur {
+    position: fixed;
+    z-index: 40;
+    inset: auto 0 0;
+    height: var(--scroll-blur-height, 0px);
+    pointer-events: none;
+  }
+
+  svg {
+    position: absolute;
+  }
+
+  scroll-blur::before {
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--background, Canvas) 24%, transparent);
+    -webkit-backdrop-filter: blur(var(--scroll-blur-radius, 0px));
+    backdrop-filter: blur(var(--scroll-blur-radius, 0px));
+    mask-image: linear-gradient(to bottom, transparent, black);
+    content: "";
+  }
+
+  scroll-blur[data-svg-blur]::before {
+    backdrop-filter: url("#scroll-blur-filter");
+  }
+</style>

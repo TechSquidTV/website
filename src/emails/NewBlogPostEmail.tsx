@@ -52,7 +52,6 @@ const styles = {
   },
   button: {
     backgroundColor: EMAIL_THEME.foreground,
-    borderRadius: "6px",
     color: EMAIL_THEME.primaryForeground,
     display: "inline-block",
     fontFamily,
@@ -229,7 +228,6 @@ export function NewBlogPostEmail({
                       alt={featureImageAlt}
                       src={featureImageUrl}
                       style={{
-                        borderRadius: "6px",
                         display: "block",
                         height: "auto",
                         width: "100%",
