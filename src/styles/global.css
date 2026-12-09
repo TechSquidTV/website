@@ -6,7 +6,7 @@
 @source "../pages/**/*.{astro,ts}";
 @source "../content/**/*.{md,mdx}";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
 
 @font-face {
   font-family: "Outfit Variable";
@@ -121,6 +121,20 @@
   --color-gray: 95 95 95;
   --color-gray-light: 234 234 234;
   --color-gray-dark: 35 35 35;
+  --alert-destructive-bg: color-mix(
+    in oklch,
+    var(--destructive) 10%,
+    var(--card)
+  );
+  --alert-destructive-fg: oklch(0.38 0.16 28);
+  --alert-destructive-border: color-mix(
+    in oklch,
+    var(--destructive) 35%,
+    var(--border)
+  );
+  --alert-info-bg: color-mix(in oklch, var(--primary) 10%, var(--card));
+  --alert-info-fg: oklch(0.35 0.13 255);
+  --alert-info-border: color-mix(in oklch, var(--primary) 35%, var(--border));
 }
 
 :root[data-theme="dark"],
@@ -141,6 +155,12 @@
   --site-text-secondary: oklch(0.86 0 0);
   --site-text-subtle: oklch(0.62 0 0);
   --site-border-light: color-mix(in oklch, white 22%, transparent);
+  --alert-destructive-bg: oklch(0.25 0.08 28 / 0.3);
+  --alert-destructive-fg: oklch(0.88 0.08 28);
+  --alert-destructive-border: oklch(0.45 0.15 28 / 0.5);
+  --alert-info-bg: oklch(0.25 0.08 255 / 0.3);
+  --alert-info-fg: oklch(0.88 0.08 255);
+  --alert-info-border: oklch(0.45 0.15 255 / 0.5);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -161,6 +181,12 @@
     --site-text-secondary: oklch(0.86 0 0);
     --site-text-subtle: oklch(0.62 0 0);
     --site-border-light: color-mix(in oklch, white 22%, transparent);
+    --alert-destructive-bg: oklch(0.25 0.08 28 / 0.3);
+    --alert-destructive-fg: oklch(0.88 0.08 28);
+    --alert-destructive-border: oklch(0.45 0.15 28 / 0.5);
+    --alert-info-bg: oklch(0.25 0.08 255 / 0.3);
+    --alert-info-fg: oklch(0.88 0.08 255);
+    --alert-info-border: oklch(0.45 0.15 255 / 0.5);
   }
 }
 
@@ -209,6 +235,12 @@
 
   html {
     scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
@@ -331,6 +363,14 @@
     animation: scaleIn 0.5s ease-out;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .animate-fade-in,
+    .animate-slide-up,
+    .animate-scale-in {
+      animation: none;
+    }
+  }
+
   .prose,
   .prose-docs {
     @apply text-foreground max-w-none text-base leading-7;
@@ -346,12 +386,12 @@
 
   .prose h1,
   .prose-docs h1 {
-    @apply mt-0 text-4xl font-semibold md:text-5xl;
+    @apply mt-0 text-4xl font-semibold tracking-tight md:text-5xl;
   }
 
   .prose h2,
   .prose-docs h2 {
-    @apply mt-12 mb-4 text-2xl font-semibold md:text-3xl;
+    @apply mt-12 mb-4 text-2xl font-semibold tracking-tight md:text-3xl;
   }
 
   .prose h3,
@@ -367,7 +407,7 @@
   .prose p,
   .prose-docs p {
     @apply text-muted-foreground mt-4;
-    color: color-mix(in oklch, var(--muted-foreground) 88%, white);
+    color: color-mix(in oklch, var(--muted-foreground) 88%, var(--foreground));
   }
 
   .prose strong,
@@ -379,7 +419,7 @@
 
   .prose a:not(.wiki-link),
   .prose-docs a {
-    @apply text-foreground decoration-border hover:decoration-primary font-medium underline transition-colors;
+    @apply text-foreground decoration-muted-foreground/50 hover:decoration-primary font-medium underline transition-colors;
   }
 
   .prose ul,
@@ -387,7 +427,7 @@
   .prose-docs ul,
   .prose-docs ol {
     @apply text-muted-foreground mt-4 space-y-2 pl-5;
-    color: color-mix(in oklch, var(--muted-foreground) 88%, white);
+    color: color-mix(in oklch, var(--muted-foreground) 88%, var(--foreground));
   }
 
   .prose ul,
@@ -408,7 +448,7 @@
   .prose blockquote,
   .prose-docs blockquote {
     @apply text-muted-foreground mt-6 border-l px-5 py-1 italic;
-    color: color-mix(in oklch, var(--muted-foreground) 88%, white);
+    color: color-mix(in oklch, var(--muted-foreground) 88%, var(--foreground));
     border-left-width: 2px;
     border-left-color: var(--primary);
   }

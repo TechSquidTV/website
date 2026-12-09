@@ -70,6 +70,33 @@ const verificationProfiles = SOCIAL_LINKS.filter(
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="robots" content="max-image-preview:large" />
+<script is:inline>
+  (() => {
+    const applyTheme = (doc = document) => {
+      try {
+        const stored = localStorage.getItem("theme");
+        if (stored === "light" || stored === "dark") {
+          doc.documentElement.dataset.theme = stored;
+        } else {
+          delete doc.documentElement.dataset.theme;
+        }
+      } catch {
+        // Ignore storage errors in restricted browsing contexts.
+      }
+    };
+
+    applyTheme();
+
+    if (!window.__tstvThemeSwapBound) {
+      window.__tstvThemeSwapBound = true;
+      document.addEventListener("astro:before-swap", (event) => {
+        if (event && "newDocument" in event && event.newDocument) {
+          applyTheme(event.newDocument);
+        }
+      });
+    }
+  })();
+</script>
 <meta
   name="theme-color"
   content={THEME_COLORS.light}

@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
+import ThemeToggle from "@/components/ThemeToggle.astro";
 import { SITE_TITLE } from "@/consts";
 
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
@@ -34,8 +35,8 @@ const navItems = [
 
 const navLinkClasses = (isActive: boolean, mobile = false): string =>
   [
-    "text-sm font-medium no-underline transition-colors",
-    mobile && "focus-ring block py-2.5",
+    "focus-ring text-sm font-medium no-underline transition-colors",
+    mobile && "block py-2.5",
     isActive
       ? "text-foreground"
       : "text-muted-foreground hover:text-foreground",
@@ -52,31 +53,33 @@ const navLinkClasses = (isActive: boolean, mobile = false): string =>
   <div class="container-page py-2 sm:py-3">
     <nav class="flex items-center justify-between">
       <!-- Logo/Brand Section -->
-      <a href="/" class="flex items-center gap-2.5 no-underline">
+      <a href="/" class="focus-ring flex items-center gap-2.5 no-underline">
         <Icon name="techsquidtv" size={28} aria-label="TechSquidTV logo" />
         <span class="text-foreground text-lg leading-none font-semibold">
           {SITE_TITLE}
         </span>
       </a>
 
-      <!-- Desktop navigation -->
-      <div class="hidden items-center gap-6 lg:flex">
-        {navItems.map((item) => (
-          <a
-            href={item.href}
-            class={navLinkClasses(item.isActive)}
-            aria-current={item.isActive ? "page" : undefined}
-          >
-            {item.label}
-          </a>
-        ))}
-      </div>
+      <!-- Desktop navigation + actions -->
+      <div class="flex items-center gap-2 md:gap-6">
+        <div class="hidden items-center gap-6 md:flex">
+          {navItems.map((item) => (
+            <a
+              href={item.href}
+              class={navLinkClasses(item.isActive)}
+              aria-current={item.isActive ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
 
-      <!-- Mobile Menu Button -->
-      <div class="flex items-center lg:justify-self-end">
+        <ThemeToggle />
+
+        <!-- Mobile Menu Button -->
         <button
           id="mobile-menu-btn"
-          class="text-muted-foreground hover:text-foreground focus-ring inline-flex h-11 w-11 items-center justify-center transition-colors lg:hidden"
+          class="text-muted-foreground hover:text-foreground focus-ring inline-flex h-11 w-11 items-center justify-center transition-colors md:hidden"
           aria-label="Toggle mobile menu"
           aria-controls="mobile-menu"
           aria-expanded="false"
@@ -89,7 +92,7 @@ const navLinkClasses = (isActive: boolean, mobile = false): string =>
     <!-- Mobile Navigation Menu -->
     <div
       id="mobile-menu"
-      class="border-border mt-2 hidden border-t lg:hidden"
+      class="border-border mt-2 hidden border-t md:hidden"
       aria-label="Mobile navigation"
     >
       {navItems.map((item) => (
