@@ -6,15 +6,15 @@ const today = new Date();
 ---
 
 <footer class="border-border border-t">
-  <div
-    class="container-page flex flex-col gap-3 py-6 text-sm sm:flex-row sm:items-center sm:justify-between"
-  >
+  <div class="container-page flex flex-col gap-3 py-6 text-sm sm:flex-row sm:items-center sm:justify-between">
     <a
       href="/"
       class="text-muted-foreground flex items-center gap-2 no-underline"
     >
       <Icon name="techsquidtv" size={20} aria-label="TechSquidTV logo" />
-      <span>© {today.getFullYear()} {SITE_TITLE}</span>
+      <span>
+        © {today.getFullYear()} {SITE_TITLE}
+      </span>
     </a>
     <nav class="flex flex-wrap gap-x-5 gap-y-2" aria-label="Footer navigation">
       <a

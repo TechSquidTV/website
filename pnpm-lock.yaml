@@ -15,7 +15,7 @@ importers:
         version: 0.5.10
       "@astrojs/check":
         specifier: ^0.9.10
-        version: 0.9.10(prettier-plugin-astro@0.14.1)(prettier@3.9.6)(typescript@6.0.3)
+        version: 0.9.10(prettier-plugin-astro@1.1.2(prettier@3.9.6))(prettier@3.9.6)(typescript@6.0.3)
       "@astrojs/cloudflare":
         specifier: 14.2.5
         version: 14.2.5(@types/node@26.0.1)(astro@7.2.9(@astrojs/markdown-remark@7.2.4)(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(@netlify/blobs@10.7.9)(@types/node@26.0.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(wrangler@4.126.0)(yaml@2.9.0)
@@ -145,7 +145,7 @@ importers:
         version: 10.1.8(eslint@10.9.1(jiti@2.7.0))
       eslint-plugin-astro:
         specifier: ^3.1.0
-        version: 3.1.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(@typescript-eslint/parser@8.68.0(eslint@10.9.1(jiti@2.7.0))(typescript@6.0.3))(eslint@10.9.1(jiti@2.7.0))(typescript-eslint@8.68.0(eslint@10.9.1(jiti@2.7.0))(typescript@6.0.3))
+        version: 3.1.0(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@typescript-eslint/parser@8.68.0(eslint@10.9.1(jiti@2.7.0))(typescript@6.0.3))(eslint@10.9.1(jiti@2.7.0))(typescript-eslint@8.68.0(eslint@10.9.1(jiti@2.7.0))(typescript@6.0.3))
       globals:
         specifier: ^17.11.0
         version: 17.11.0
@@ -159,11 +159,11 @@ importers:
         specifier: 3.9.6
         version: 3.9.6
       prettier-plugin-astro:
-        specifier: 0.14.1
-        version: 0.14.1
+        specifier: 1.1.2
+        version: 1.1.2(prettier@3.9.6)
       prettier-plugin-tailwindcss:
         specifier: 0.8.1
-        version: 0.8.1(prettier-plugin-astro@0.14.1)(prettier@3.9.6)
+        version: 0.8.1(prettier-plugin-astro@1.1.2(prettier@3.9.6))(prettier@3.9.6)
       sentry:
         specifier: 0.44.0
         version: 0.44.0
@@ -234,10 +234,28 @@ packages:
       astro: ^7.2.0
       wrangler: ^4.125.0
 
+  "@astrojs/compiler-binding-android-arm64@0.5.3":
+    resolution:
+      {
+        integrity: sha512-ThyoCqtrdp6UwmMvScluDll4vvj4kXwUPKHYozLbXJKPH5zrJ8sr5xQJVOk0YvgBrCvGBA/lPVVLyEp1aLuBYg==,
+      }
+    engines: { node: ^20.19.0 || >=22.12.0 }
+    cpu: [arm64]
+    os: [android]
+
   "@astrojs/compiler-binding-darwin-arm64@0.4.0":
     resolution:
       {
         integrity: sha512-ZVUwHundaQyFNjE6uoa0usaC0WOCitDCLS/4mdb4rOiJXwVUuKJBMxI5WMzXLWmamsXtK/Z//ifLXvV5Yeh4Hw==,
+      }
+    engines: { node: ^20.19.0 || >=22.12.0 }
+    cpu: [arm64]
+    os: [darwin]
+
+  "@astrojs/compiler-binding-darwin-arm64@0.5.3":
+    resolution:
+      {
+        integrity: sha512-zMI4ndCVCd0Wsrm8sXVcIk6uviKsgndFLnxqNd6Qx26LINSkb0lQ7SL8gKyGcTu0hJRTBwl7Y1WcpMk37aeaKQ==,
       }
     engines: { node: ^20.19.0 || >=22.12.0 }
     cpu: [arm64]
@@ -252,10 +270,29 @@ packages:
     cpu: [x64]
     os: [darwin]
 
+  "@astrojs/compiler-binding-darwin-x64@0.5.3":
+    resolution:
+      {
+        integrity: sha512-Ce51oGlDgBAwoVOy5Y4FeIqFkXbS/vJkIAPN5pXIYchn/3izF4c2t//KuUZJopwzD6Kblj46kKiqmxRUt/mAJg==,
+      }
+    engines: { node: ^20.19.0 || >=22.12.0 }
+    cpu: [x64]
+    os: [darwin]
+
   "@astrojs/compiler-binding-linux-arm64-gnu@0.4.0":
     resolution:
       {
         integrity: sha512-lB9gLFJK7m82EnjaU8nlRBEfcwGNeHidW3sSjODTUjMNaoewVuUz9fwwdY5M4jiSXIqWLH3yl6TX8FTDKA74Sw==,
+      }
+    engines: { node: ^20.19.0 || >=22.12.0 }
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  "@astrojs/compiler-binding-linux-arm64-gnu@0.5.3":
+    resolution:
+      {
+        integrity: sha512-WCBGgpmUqbuWW3KAsNOKRXDeQIAeQLftZhZ+CNyl3eg4JtkfZRXHav2qItzVg6ODyzmS2e+QkpgsQuwMSInGgA==,
       }
     engines: { node: ^20.19.0 || >=22.12.0 }
     cpu: [arm64]
@@ -272,10 +309,30 @@ packages:
     os: [linux]
     libc: [musl]
 
+  "@astrojs/compiler-binding-linux-arm64-musl@0.5.3":
+    resolution:
+      {
+        integrity: sha512-DRcjEOFWcMbaaTsbOEferYozr2zDUf/roDzcF6WxHSSto+rqZ1N87xxj/pjOpz0JtTBlZ3V59nZGONcNiQUSWw==,
+      }
+    engines: { node: ^20.19.0 || >=22.12.0 }
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
   "@astrojs/compiler-binding-linux-x64-gnu@0.4.0":
     resolution:
       {
         integrity: sha512-tQKolMxoJ/+0AmLWm1PmJ/i+z3i10ZU1bNuVjEDulCf48azEMtUNjTZgHJ5MPtpYRNc7dlETr8QujUfduzoC7Q==,
+      }
+    engines: { node: ^20.19.0 || >=22.12.0 }
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  "@astrojs/compiler-binding-linux-x64-gnu@0.5.3":
+    resolution:
+      {
+        integrity: sha512-8rIMmEFtuVe5mMvwBR59uSHZL7CaJ/CPm5Hh3r3Bd5JLoSPkBbl1xk8kwUkNKJ0QSbGEFdWkUnx73JRZq46i2A==,
       }
     engines: { node: ^20.19.0 || >=22.12.0 }
     cpu: [x64]
@@ -292,6 +349,16 @@ packages:
     os: [linux]
     libc: [musl]
 
+  "@astrojs/compiler-binding-linux-x64-musl@0.5.3":
+    resolution:
+      {
+        integrity: sha512-+sZCsIXq/PQBiemALIr+GbERKQbQ82mHW2ibJUlCDtsjyFA/8Udm8WGZhS7AGjb2P9ekQ4j7Z8dbxb0f3E0oZw==,
+      }
+    engines: { node: ^20.19.0 || >=22.12.0 }
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
   "@astrojs/compiler-binding-wasm32-wasi@0.4.0":
     resolution:
       {
@@ -300,10 +367,27 @@ packages:
     engines: { node: ">=14.0.0" }
     cpu: [wasm32]
 
+  "@astrojs/compiler-binding-wasm32-wasi@0.5.3":
+    resolution:
+      {
+        integrity: sha512-cEhZ7XAoZYffJdNYb3MDWci1UKhSEjPN+DMaLEB8X1tKlhlYNw9eVWUyNZTe1gb3nr7JJBVXdXDioqE00dyVLQ==,
+      }
+    engines: { node: ^20.19.0 || >=22.12.0 }
+    cpu: [wasm32]
+
   "@astrojs/compiler-binding-win32-arm64-msvc@0.4.0":
     resolution:
       {
         integrity: sha512-B9zYf3okEY83kM8gydlpH2BHP00w4ifxPqlYlWrgTwuD6wnkrJDCwBlgy1q31cERjCJRXN1lrE2VmkLvFjv/6g==,
+      }
+    engines: { node: ^20.19.0 || >=22.12.0 }
+    cpu: [arm64]
+    os: [win32]
+
+  "@astrojs/compiler-binding-win32-arm64-msvc@0.5.3":
+    resolution:
+      {
+        integrity: sha512-Vcg6+NlU2SOmVGweQEmufu40MHuDuRR80dp9xNLutBWGdJG1HP0XivjGWKGkx/2EK3HN5rwB2NwPgBNDkhKsnQ==,
       }
     engines: { node: ^20.19.0 || >=22.12.0 }
     cpu: [arm64]
@@ -318,6 +402,15 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  "@astrojs/compiler-binding-win32-x64-msvc@0.5.3":
+    resolution:
+      {
+        integrity: sha512-Mt5bK4l5ZcUdNcVxJ7VVt2x5Ck46cXgxCmIhT8sVyUST04FBRYqcYTXQLvy1Py4ejglcWRxAS6z+jBVHs3LPfg==,
+      }
+    engines: { node: ^20.19.0 || >=22.12.0 }
+    cpu: [x64]
+    os: [win32]
+
   "@astrojs/compiler-binding@0.4.0":
     resolution:
       {
@@ -325,10 +418,24 @@ packages:
       }
     engines: { node: ^20.19.0 || >=22.12.0 }
 
+  "@astrojs/compiler-binding@0.5.3":
+    resolution:
+      {
+        integrity: sha512-fHG6eWKvnSlV11dUMZSi4AynOGjVbNBgZZc704Hi9DW8WeKtbsS7fJQT3omz1Nba+5mccLQQGAWOQ65cnuNLtg==,
+      }
+    engines: { node: ^20.19.0 || >=22.12.0 }
+
   "@astrojs/compiler-rs@0.4.0":
     resolution:
       {
         integrity: sha512-koVikeon1kreEy+/JzLQRy3vzHHQVOjycs4degg4vFufKApZOwMZvSSAEztYNhmcQVfNVsVZZI4cEge3cexAbQ==,
+      }
+    engines: { node: ">=22.12.0" }
+
+  "@astrojs/compiler-rs@0.5.3":
+    resolution:
+      {
+        integrity: sha512-rNSAYm5IcRJMpNm+cSMaaPNCmzCXIdiz67kcBwC1qN8eTmO48wEJ6hZdlGq60+0HIHwUlncfaMxti1Fk2uJu7w==,
       }
     engines: { node: ">=22.12.0" }
 
@@ -1307,6 +1414,12 @@ packages:
         integrity: sha512-TC8MkTuZUtcTSiFeuC0ksCh9QIJ5+F21MvZ4Wn4ORfYaFJ/0dsiudv5tVkejgwZlwQ39jL9WWDe2lz8x0WglOA==,
       }
 
+  "@emnapi/core@1.11.3":
+    resolution:
+      {
+        integrity: sha512-zLpS5asjEb7lq8jYLq37N6XKaE41DIexlY1rF/z4/tIl3wo13Sqm28fRyfIsKZD+NZ8mM5RoKkpW/rBcuoSZSg==,
+      }
+
   "@emnapi/runtime@1.11.1":
     resolution:
       {
@@ -1329,6 +1442,12 @@ packages:
     resolution:
       {
         integrity: sha512-c95qOXkHdydNKhscBTebqEC1CVAZpyqOfVfBzQ1qgzyl3gfeldUjIggDbIZgDKsHLgnsM+igH7TJ/eAasaVuMA==,
+      }
+
+  "@emnapi/wasi-threads@1.2.3":
+    resolution:
+      {
+        integrity: sha512-ELEBe8PsLvvJ6QMr0zLt8ffvOHW/dc1m3CEzNMg7aJUv3bMaoDtw2TXyDAwkYBuroxxuHEwhRTLJSe5sya547g==,
       }
 
   "@envelop/instrumentation@1.0.0":
@@ -2466,6 +2585,16 @@ packages:
       "@emnapi/core": ^1.7.1 || ^2.0.0-alpha.4
       "@emnapi/runtime": ^1.7.1 || ^2.0.0-alpha.4
 
+  "@napi-rs/wasm-runtime@1.3.0":
+    resolution:
+      {
+        integrity: sha512-S3gO1nTb64lybyfaHQ4MCRqCvNK34ikSCjkd56vZfSYbOpAHJ+C8Word1j98tZ2J0U8Ao8tG/d4uhSusnNbjNA==,
+      }
+    engines: { node: ^20.19.0 || ^22.13.0 || >=23.5.0 }
+    peerDependencies:
+      "@emnapi/core": ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
+      "@emnapi/runtime": ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
+
   "@netlify/blobs@10.7.9":
     resolution:
       {
@@ -3017,6 +3146,12 @@ packages:
     resolution:
       {
         integrity: sha512-w/nOK0CYI74JaDW6LNPIg7umV/hhgNeZ43NZ8V+bkMViUDmcqXlLqww0AkE6msV6eMbzXfV0YqvLKx0lDH2g+g==,
+      }
+
+  "@prettier/parse-srcset@3.1.0":
+    resolution:
+      {
+        integrity: sha512-FIRv2rZotO9NP/r66taYqD1zICpPiBbrECqjKV/xqNotqDxF7fLzzUeK+1RSRx9Tenk0DajR/GcRmTJ2qtHaKQ==,
       }
 
   "@rolldown/binding-android-arm-eabi@1.2.6":
@@ -5248,6 +5383,7 @@ packages:
         integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==,
       }
     engines: { node: 18 || 20 || >=22 }
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   global-directory@5.0.0:
     resolution:
@@ -6620,12 +6756,14 @@ packages:
       }
     engines: { node: ">= 0.8.0" }
 
-  prettier-plugin-astro@0.14.1:
+  prettier-plugin-astro@1.1.2:
     resolution:
       {
-        integrity: sha512-RiBETaaP9veVstE4vUwSIcdATj6dKmXljouXc/DDNwBSPTp8FRkLGDSGFClKsAFeeg+13SB0Z1JZvbD76bigJw==,
+        integrity: sha512-vKyJW7Bb/QcIPUebEehbG+Tn+3yTIhoJ8ecm6NyJgcOj5T2xP+eF1IxY4zv809YyA69nV4ZFj+H9mdpC5cTaQA==,
       }
-    engines: { node: ^14.15.0 || >=16.0.0 }
+    engines: { node: ">=22.12.0" }
+    peerDependencies:
+      prettier: ^3.5.3
 
   prettier-plugin-tailwindcss@0.8.1:
     resolution:
@@ -6993,11 +7131,12 @@ packages:
         integrity: sha512-AUNrbEUHeKY8XsYr/DYpl+qk5+aM+DChopnWOPEzn8YKzOhv4l2zH6LzZms3tOZP3wwdOyc0RmTciyi46HLIuA==,
       }
 
-  sass-formatter@0.7.9:
+  sass-formatter@0.8.0:
     resolution:
       {
-        integrity: sha512-CWZ8XiSim+fJVG0cFLStwDvft1VI7uvXdCNJYXhDvowiv+DsbD1nXLiQ4zrE5UBvj5DWZJ93cwN0NX5PMsr1Pw==,
+        integrity: sha512-Nf4eMGE2O5vnJG7KPCRyksWS9gVKSYoUWtPeMXRRxwZSPVQhSGtL602xVYS65LvMkHmkvKa7xpauF0+/5pPwrg==,
       }
+    hasBin: true
 
   satteri@0.10.5:
     resolution:
@@ -8169,9 +8308,9 @@ snapshots:
     dependencies:
       lite-youtube-embed: 0.3.4
 
-  "@astrojs/check@0.9.10(prettier-plugin-astro@0.14.1)(prettier@3.9.6)(typescript@6.0.3)":
+  "@astrojs/check@0.9.10(prettier-plugin-astro@1.1.2(prettier@3.9.6))(prettier@3.9.6)(typescript@6.0.3)":
     dependencies:
-      "@astrojs/language-server": 2.16.15(prettier-plugin-astro@0.14.1)(prettier@3.9.6)(typescript@6.0.3)
+      "@astrojs/language-server": 2.16.15(prettier-plugin-astro@1.1.2(prettier@3.9.6))(prettier@3.9.6)(typescript@6.0.3)
       chokidar: 4.0.3
       kleur: 4.1.5
       typescript: 6.0.3
@@ -8205,22 +8344,43 @@ snapshots:
       - utf-8-validate
       - yaml
 
+  "@astrojs/compiler-binding-android-arm64@0.5.3":
+    optional: true
+
   "@astrojs/compiler-binding-darwin-arm64@0.4.0":
+    optional: true
+
+  "@astrojs/compiler-binding-darwin-arm64@0.5.3":
     optional: true
 
   "@astrojs/compiler-binding-darwin-x64@0.4.0":
     optional: true
 
+  "@astrojs/compiler-binding-darwin-x64@0.5.3":
+    optional: true
+
   "@astrojs/compiler-binding-linux-arm64-gnu@0.4.0":
+    optional: true
+
+  "@astrojs/compiler-binding-linux-arm64-gnu@0.5.3":
     optional: true
 
   "@astrojs/compiler-binding-linux-arm64-musl@0.4.0":
     optional: true
 
+  "@astrojs/compiler-binding-linux-arm64-musl@0.5.3":
+    optional: true
+
   "@astrojs/compiler-binding-linux-x64-gnu@0.4.0":
     optional: true
 
+  "@astrojs/compiler-binding-linux-x64-gnu@0.5.3":
+    optional: true
+
   "@astrojs/compiler-binding-linux-x64-musl@0.4.0":
+    optional: true
+
+  "@astrojs/compiler-binding-linux-x64-musl@0.5.3":
     optional: true
 
   "@astrojs/compiler-binding-wasm32-wasi@0.4.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)":
@@ -8231,10 +8391,31 @@ snapshots:
       - "@emnapi/runtime"
     optional: true
 
+  "@astrojs/compiler-binding-wasm32-wasi@0.4.0(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)":
+    dependencies:
+      "@napi-rs/wasm-runtime": 1.2.3(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)
+    transitivePeerDependencies:
+      - "@emnapi/core"
+      - "@emnapi/runtime"
+    optional: true
+
+  "@astrojs/compiler-binding-wasm32-wasi@0.5.3":
+    dependencies:
+      "@emnapi/core": 1.11.3
+      "@emnapi/runtime": 1.11.3
+      "@napi-rs/wasm-runtime": 1.3.0(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)
+    optional: true
+
   "@astrojs/compiler-binding-win32-arm64-msvc@0.4.0":
     optional: true
 
+  "@astrojs/compiler-binding-win32-arm64-msvc@0.5.3":
+    optional: true
+
   "@astrojs/compiler-binding-win32-x64-msvc@0.4.0":
+    optional: true
+
+  "@astrojs/compiler-binding-win32-x64-msvc@0.5.3":
     optional: true
 
   "@astrojs/compiler-binding@0.4.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)":
@@ -8252,12 +8433,51 @@ snapshots:
       - "@emnapi/core"
       - "@emnapi/runtime"
 
+  "@astrojs/compiler-binding@0.4.0(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)":
+    optionalDependencies:
+      "@astrojs/compiler-binding-darwin-arm64": 0.4.0
+      "@astrojs/compiler-binding-darwin-x64": 0.4.0
+      "@astrojs/compiler-binding-linux-arm64-gnu": 0.4.0
+      "@astrojs/compiler-binding-linux-arm64-musl": 0.4.0
+      "@astrojs/compiler-binding-linux-x64-gnu": 0.4.0
+      "@astrojs/compiler-binding-linux-x64-musl": 0.4.0
+      "@astrojs/compiler-binding-wasm32-wasi": 0.4.0(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)
+      "@astrojs/compiler-binding-win32-arm64-msvc": 0.4.0
+      "@astrojs/compiler-binding-win32-x64-msvc": 0.4.0
+    transitivePeerDependencies:
+      - "@emnapi/core"
+      - "@emnapi/runtime"
+
+  "@astrojs/compiler-binding@0.5.3":
+    optionalDependencies:
+      "@astrojs/compiler-binding-android-arm64": 0.5.3
+      "@astrojs/compiler-binding-darwin-arm64": 0.5.3
+      "@astrojs/compiler-binding-darwin-x64": 0.5.3
+      "@astrojs/compiler-binding-linux-arm64-gnu": 0.5.3
+      "@astrojs/compiler-binding-linux-arm64-musl": 0.5.3
+      "@astrojs/compiler-binding-linux-x64-gnu": 0.5.3
+      "@astrojs/compiler-binding-linux-x64-musl": 0.5.3
+      "@astrojs/compiler-binding-wasm32-wasi": 0.5.3
+      "@astrojs/compiler-binding-win32-arm64-msvc": 0.5.3
+      "@astrojs/compiler-binding-win32-x64-msvc": 0.5.3
+
   "@astrojs/compiler-rs@0.4.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)":
     dependencies:
       "@astrojs/compiler-binding": 0.4.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)
     transitivePeerDependencies:
       - "@emnapi/core"
       - "@emnapi/runtime"
+
+  "@astrojs/compiler-rs@0.4.0(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)":
+    dependencies:
+      "@astrojs/compiler-binding": 0.4.0(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)
+    transitivePeerDependencies:
+      - "@emnapi/core"
+      - "@emnapi/runtime"
+
+  "@astrojs/compiler-rs@0.5.3":
+    dependencies:
+      "@astrojs/compiler-binding": 0.5.3
 
   "@astrojs/compiler@2.13.1": {}
 
@@ -8272,7 +8492,7 @@ snapshots:
       smol-toml: 1.8.0
       unified: 11.0.5
 
-  "@astrojs/language-server@2.16.15(prettier-plugin-astro@0.14.1)(prettier@3.9.6)(typescript@6.0.3)":
+  "@astrojs/language-server@2.16.15(prettier-plugin-astro@1.1.2(prettier@3.9.6))(prettier@3.9.6)(typescript@6.0.3)":
     dependencies:
       "@astrojs/compiler": 2.13.1
       "@astrojs/yaml2ts": 0.2.4
@@ -8294,7 +8514,7 @@ snapshots:
       vscode-uri: 3.2.0
     optionalDependencies:
       prettier: 3.9.6
-      prettier-plugin-astro: 0.14.1
+      prettier-plugin-astro: 1.1.2(prettier@3.9.6)
     transitivePeerDependencies:
       - typescript
 
@@ -8885,6 +9105,12 @@ snapshots:
       tslib: 2.8.1
     optional: true
 
+  "@emnapi/core@1.11.3":
+    dependencies:
+      "@emnapi/wasi-threads": 1.2.3
+      tslib: 2.8.1
+    optional: true
+
   "@emnapi/runtime@1.11.1":
     dependencies:
       tslib: 2.8.1
@@ -8901,6 +9127,11 @@ snapshots:
     optional: true
 
   "@emnapi/wasi-threads@1.2.2":
+    dependencies:
+      tslib: 2.8.1
+    optional: true
+
+  "@emnapi/wasi-threads@1.2.3":
     dependencies:
       tslib: 2.8.1
     optional: true
@@ -9425,6 +9656,20 @@ snapshots:
       "@tybys/wasm-util": 0.10.3
     optional: true
 
+  "@napi-rs/wasm-runtime@1.2.3(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)":
+    dependencies:
+      "@emnapi/core": 1.11.3
+      "@emnapi/runtime": 1.11.3
+      "@tybys/wasm-util": 0.10.3
+    optional: true
+
+  "@napi-rs/wasm-runtime@1.3.0(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)":
+    dependencies:
+      "@emnapi/core": 1.11.3
+      "@emnapi/runtime": 1.11.3
+      "@tybys/wasm-util": 0.10.3
+    optional: true
+
   "@netlify/blobs@10.7.9":
     dependencies:
       "@netlify/dev-utils": 4.4.6
@@ -9699,6 +9944,8 @@ snapshots:
   "@preline/accordion@5.0.0": {}
 
   "@preline/tree-view@5.0.0": {}
+
+  "@prettier/parse-srcset@3.1.0": {}
 
   "@rolldown/binding-android-arm-eabi@1.2.6":
     optional: true
@@ -10431,9 +10678,9 @@ snapshots:
 
   astring@1.9.0: {}
 
-  astro-eslint-parser@3.1.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3):
+  astro-eslint-parser@3.1.0(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3):
     dependencies:
-      "@astrojs/compiler-rs": 0.4.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)
+      "@astrojs/compiler-rs": 0.4.0(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)
       "@typescript-eslint/scope-manager": 8.68.0
       "@typescript-eslint/types": 8.68.0
       debug: 4.4.3
@@ -10975,12 +11222,12 @@ snapshots:
     dependencies:
       eslint: 10.9.1(jiti@2.7.0)
 
-  eslint-plugin-astro@3.1.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(@typescript-eslint/parser@8.68.0(eslint@10.9.1(jiti@2.7.0))(typescript@6.0.3))(eslint@10.9.1(jiti@2.7.0))(typescript-eslint@8.68.0(eslint@10.9.1(jiti@2.7.0))(typescript@6.0.3)):
+  eslint-plugin-astro@3.1.0(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@typescript-eslint/parser@8.68.0(eslint@10.9.1(jiti@2.7.0))(typescript@6.0.3))(eslint@10.9.1(jiti@2.7.0))(typescript-eslint@8.68.0(eslint@10.9.1(jiti@2.7.0))(typescript@6.0.3)):
     dependencies:
       "@eslint-community/eslint-utils": 4.10.1(eslint@10.9.1(jiti@2.7.0))
       "@jridgewell/sourcemap-codec": 1.5.5
       "@typescript-eslint/types": 8.68.0
-      astro-eslint-parser: 3.1.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)
+      astro-eslint-parser: 3.1.0(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)
       eslint: 10.9.1(jiti@2.7.0)
       espree: 11.2.0
       globals: 17.11.0
@@ -12312,17 +12559,18 @@ snapshots:
 
   prelude-ls@1.2.1: {}
 
-  prettier-plugin-astro@0.14.1:
+  prettier-plugin-astro@1.1.2(prettier@3.9.6):
     dependencies:
-      "@astrojs/compiler": 2.13.1
+      "@astrojs/compiler-rs": 0.5.3
+      "@prettier/parse-srcset": 3.1.0
       prettier: 3.9.6
-      sass-formatter: 0.7.9
+      sass-formatter: 0.8.0
 
-  prettier-plugin-tailwindcss@0.8.1(prettier-plugin-astro@0.14.1)(prettier@3.9.6):
+  prettier-plugin-tailwindcss@0.8.1(prettier-plugin-astro@1.1.2(prettier@3.9.6))(prettier@3.9.6):
     dependencies:
       prettier: 3.9.6
     optionalDependencies:
-      prettier-plugin-astro: 0.14.1
+      prettier-plugin-astro: 1.1.2(prettier@3.9.6)
 
   prettier@3.9.6: {}
 
@@ -12557,7 +12805,7 @@ snapshots:
 
   s.color@0.0.15: {}
 
-  sass-formatter@0.7.9:
+  sass-formatter@0.8.0:
     dependencies:
       suf-log: 2.5.3
 

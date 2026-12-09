@@ -5,28 +5,32 @@
   >
     <figcaption>Illustrative key storage · not a verified LG layout</figcaption>
     <div class="source-key">
-      <strong>OTP fuses · permanent</strong><small
-        >HUK — a 128-bit secret that survives power loss</small
-      >
+      <strong>OTP fuses · permanent</strong>
+      <small>HUK — a 128-bit secret that survives power loss</small>
     </div>
-    <div class="trunk" aria-hidden="true">↓</div>
+    <div class="trunk" aria-hidden="true">
+      ↓
+    </div>
     <fieldset class="storage-boundary">
       <legend>Trusted environment · secure working memory</legend>
       <div class="derivation">
-        <strong>Key derivation · HKDF</strong><small
-          >Same secret + different purpose → different key</small
-        >
+        <strong>Key derivation · HKDF</strong>
+        <small>Same secret + different purpose → different key</small>
       </div>
       <div class="derived-keys">
         <div class="key-branch">
           <span class="purpose">“storage-encryption”</span>
-          <span class="arrow" aria-hidden="true">↓</span>
+          <span class="arrow" aria-hidden="true">
+            ↓
+          </span>
           <strong>AES-128 encryption key</strong>
           <small>Unlocks encrypted credentials</small>
         </div>
         <div class="key-branch">
           <span class="purpose">“rpmb-authentication”</span>
-          <span class="arrow" aria-hidden="true">↓</span>
+          <span class="arrow" aria-hidden="true">
+            ↓
+          </span>
           <strong>RPMB authentication key</strong>
           <small>Checks that the storage response is authentic</small>
         </div>

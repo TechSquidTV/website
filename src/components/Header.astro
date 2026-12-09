@@ -44,11 +44,11 @@ const navLinkClasses = (isActive: boolean, mobile = false): string =>
     .join(" ");
 ---
 
-<a href="#main-content" class="skip-link focus-ring">Skip to content</a>
+<a href="#main-content" class="skip-link focus-ring">
+  Skip to content
+</a>
 
-<header
-  class="border-border bg-background/90 sticky top-0 z-50 border-b backdrop-blur"
->
+<header class="border-border bg-background/90 sticky top-0 z-50 border-b backdrop-blur">
   <div class="container-page py-2 sm:py-3">
     <nav class="flex items-center justify-between">
       <!-- Logo/Brand Section -->
@@ -61,17 +61,15 @@ const navLinkClasses = (isActive: boolean, mobile = false): string =>
 
       <!-- Desktop navigation -->
       <div class="hidden items-center gap-6 lg:flex">
-        {
-          navItems.map((item) => (
-            <a
-              href={item.href}
-              class={navLinkClasses(item.isActive)}
-              aria-current={item.isActive ? "page" : undefined}
-            >
-              {item.label}
-            </a>
-          ))
-        }
+        {navItems.map((item) => (
+          <a
+            href={item.href}
+            class={navLinkClasses(item.isActive)}
+            aria-current={item.isActive ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        ))}
       </div>
 
       <!-- Mobile Menu Button -->
@@ -94,17 +92,15 @@ const navLinkClasses = (isActive: boolean, mobile = false): string =>
       class="border-border mt-2 hidden border-t lg:hidden"
       aria-label="Mobile navigation"
     >
-      {
-        navItems.map((item) => (
-          <a
-            href={item.href}
-            class={navLinkClasses(item.isActive, true)}
-            aria-current={item.isActive ? "page" : undefined}
-          >
-            {item.label}
-          </a>
-        ))
-      }
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class={navLinkClasses(item.isActive, true)}
+          aria-current={item.isActive ? "page" : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
     </div>
   </div>
 </header>

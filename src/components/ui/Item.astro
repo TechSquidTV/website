@@ -38,20 +38,18 @@ const baseClasses = [
 const linkClasses = href ? "no-underline" : "";
 ---
 
-{
-  href ? (
-    <a
-      href={href}
-      target={target}
-      rel={rel}
-      class:list={[...baseClasses, linkClasses]}
-      {...props}
-    >
-      <slot />
-    </a>
-  ) : (
-    <div class:list={baseClasses} {...props}>
-      <slot />
-    </div>
-  )
-}
+{href ? (
+  <a
+    href={href}
+    target={target}
+    rel={rel}
+    class:list={[...baseClasses, linkClasses]}
+    {...props}
+  >
+    <slot />
+  </a>
+) : (
+  <div class:list={baseClasses} {...props}>
+    <slot />
+  </div>
+)}

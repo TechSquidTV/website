@@ -32,15 +32,13 @@ const {
     <Icon name="email" size={20} />
     {email}
   </a>
-  {
-    showVerify && (
-      <a
-        href={verifyUrl}
-        class="text-muted-foreground decoration-border hover:text-foreground hover:decoration-primary inline-flex items-center gap-1 text-sm font-medium underline transition-colors duration-200"
-      >
-        <Icon name="verified" size={16} />
-        Verify identity
-      </a>
-    )
-  }
+  {showVerify && (
+    <a
+      href={verifyUrl}
+      class="text-muted-foreground decoration-border hover:text-foreground hover:decoration-primary inline-flex items-center gap-1 text-sm font-medium underline transition-colors duration-200"
+    >
+      <Icon name="verified" size={16} />
+      Verify identity
+    </a>
+  )}
 </div>

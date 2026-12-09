@@ -30,137 +30,131 @@ const nameId = `name-${formId}`;
 <div
   class={`newsletter-callout content-divider newsletter-${variant} ${className}`}
 >
-  {
-    variant === "simple" && (
-      <div class="newsletter-simple">
-        <div class="newsletter-header">
-          <Icon name="email" size={20} class="newsletter-icon" />
-          <span class="newsletter-title">Stay Updated</span>
-        </div>
-        <slot>
-          <p class="newsletter-text">
-            <em>
-              P.S. I have a newsletter, but I'm so against spam, I very rarely
-              send emails. Like this kind of stuff, very infrequently?
-              <NewsletterLink className="newsletter-link" placement={placement}>
-                Subscribe here
-              </NewsletterLink>
-              {showRss && (
-                <Fragment>
-                  . I also have{" "}
-                  <a href="/rss.xml" class="newsletter-link">
-                    RSS
-                  </a>
-                </Fragment>
-              )}
-              !
-            </em>
-          </p>
-        </slot>
+  {variant === "simple" && (
+    <div class="newsletter-simple">
+      <div class="newsletter-header">
+        <Icon name="email" size={20} class="newsletter-icon" />
+        <span class="newsletter-title">Stay Updated</span>
       </div>
-    )
-  }
-
-  {
-    variant === "inline" && (
-      <div class="newsletter-inline">
-        <div class="newsletter-content">
-          <div class="newsletter-header">
-            <Icon name="email" size={24} class="newsletter-icon" />
-            <div>
-              <h3 class="newsletter-title">{title || "Stay in the Loop"}</h3>
-              <p class="newsletter-subtitle">
-                I <i>rarely</i> send emails, if you want only the good stuff,
-                subscribe here.
-              </p>
-            </div>
-          </div>
-
-          <NewsletterForm className="newsletter-form" placement={placement}>
-            <NewsletterFormFields
-              emailId={emailId}
-              emailPlaceholder="homer.simpson@example.com"
-              nameId={nameId}
-              namePlaceholder="Your name (optional)"
-              submitLabel="Subscribe"
-              variant="inline"
-            />
-          </NewsletterForm>
-
-          {showRss && (
-            <div class="newsletter-rss">
-              <Icon name="rss" size={16} />
-              <span>
-                Prefer RSS?{" "}
+      <slot>
+        <p class="newsletter-text">
+          <em>
+            P.S. I have a newsletter, but I'm so against spam, I very rarely
+            send emails. Like this kind of stuff, very infrequently?
+            <NewsletterLink className="newsletter-link" placement={placement}>
+              Subscribe here
+            </NewsletterLink>
+            {showRss && (
+              <Fragment>
+                . I also have{" "}
                 <a href="/rss.xml" class="newsletter-link">
-                  Grab the feed
+                  RSS
                 </a>
-              </span>
-            </div>
-          )}
-        </div>
-      </div>
-    )
-  }
+              </Fragment>
+            )}
+            !
+          </em>
+        </p>
+      </slot>
+    </div>
+  )}
 
-  {
-    variant === "full" && (
-      <div class="newsletter-full">
+  {variant === "inline" && (
+    <div class="newsletter-inline">
+      <div class="newsletter-content">
         <div class="newsletter-header">
-          <Icon name="email" size={32} class="newsletter-icon" />
+          <Icon name="email" size={24} class="newsletter-icon" />
           <div>
-            <h3 class="newsletter-title">{title || "Join the Newsletter"}</h3>
+            <h3 class="newsletter-title">{title || "Stay in the Loop"}</h3>
             <p class="newsletter-subtitle">
-              Get notified about new posts, projects, and tech insights.
+              I <i>rarely</i> send emails, if you want only the good stuff,
+              subscribe here.
             </p>
-          </div>
-        </div>
-
-        <div class="newsletter-benefits">
-          <div class="benefit-item">
-            <span class="benefit-emoji">📝</span>
-            <span>New blog post notifications</span>
-          </div>
-          <div class="benefit-item">
-            <span class="benefit-emoji">🚀</span>
-            <span>Project launch announcements</span>
-          </div>
-          <div class="benefit-item">
-            <span class="benefit-emoji">💡</span>
-            <span>Exclusive tech insights</span>
           </div>
         </div>
 
         <NewsletterForm className="newsletter-form" placement={placement}>
           <NewsletterFormFields
             emailId={emailId}
-            emailPlaceholder="your.email@domain.com"
+            emailPlaceholder="homer.simpson@example.com"
             nameId={nameId}
-            namePlaceholder="Your name"
-            submitLabel="Subscribe to Newsletter"
-            variant="full"
+            namePlaceholder="Your name (optional)"
+            submitLabel="Subscribe"
+            variant="inline"
           />
         </NewsletterForm>
 
-        <div class="newsletter-footer">
-          <p class="newsletter-promise">
-            No spam, ever. Usually one email every few weeks.
+        {showRss && (
+          <div class="newsletter-rss">
+            <Icon name="rss" size={16} />
+            <span>
+              Prefer RSS?{" "}
+              <a href="/rss.xml" class="newsletter-link">
+                Grab the feed
+              </a>
+            </span>
+          </div>
+        )}
+      </div>
+    </div>
+  )}
+
+  {variant === "full" && (
+    <div class="newsletter-full">
+      <div class="newsletter-header">
+        <Icon name="email" size={32} class="newsletter-icon" />
+        <div>
+          <h3 class="newsletter-title">{title || "Join the Newsletter"}</h3>
+          <p class="newsletter-subtitle">
+            Get notified about new posts, projects, and tech insights.
           </p>
-          {showRss && (
-            <div class="newsletter-rss">
-              <Icon name="rss" size={16} />
-              <span>
-                Prefer RSS?{" "}
-                <a href="/rss.xml" class="newsletter-link">
-                  Grab the feed
-                </a>
-              </span>
-            </div>
-          )}
         </div>
       </div>
-    )
-  }
+
+      <div class="newsletter-benefits">
+        <div class="benefit-item">
+          <span class="benefit-emoji">📝</span>
+          <span>New blog post notifications</span>
+        </div>
+        <div class="benefit-item">
+          <span class="benefit-emoji">🚀</span>
+          <span>Project launch announcements</span>
+        </div>
+        <div class="benefit-item">
+          <span class="benefit-emoji">💡</span>
+          <span>Exclusive tech insights</span>
+        </div>
+      </div>
+
+      <NewsletterForm className="newsletter-form" placement={placement}>
+        <NewsletterFormFields
+          emailId={emailId}
+          emailPlaceholder="your.email@domain.com"
+          nameId={nameId}
+          namePlaceholder="Your name"
+          submitLabel="Subscribe to Newsletter"
+          variant="full"
+        />
+      </NewsletterForm>
+
+      <div class="newsletter-footer">
+        <p class="newsletter-promise">
+          No spam, ever. Usually one email every few weeks.
+        </p>
+        {showRss && (
+          <div class="newsletter-rss">
+            <Icon name="rss" size={16} />
+            <span>
+              Prefer RSS?{" "}
+              <a href="/rss.xml" class="newsletter-link">
+                Grab the feed
+              </a>
+            </span>
+          </div>
+        )}
+      </div>
+    </div>
+  )}
 </div>
 
 <style>

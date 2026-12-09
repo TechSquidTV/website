@@ -39,8 +39,8 @@ const YouTube = SOCIAL_LINKS.find((link) => link.name === "YouTube")!.url;
       />
       <p class="text-lg">
         I am <span itemprop="name">{PERSONAL_INFO.name}</span>, better known
-        online as <span itemprop="alternateName">@{PERSONAL_INFO.username}</span
-        >.
+        online as{" "}
+        <span itemprop="alternateName">@{PERSONAL_INFO.username}</span>.
       </p>
 
       <p class="text-lg">
@@ -55,24 +55,26 @@ const YouTube = SOCIAL_LINKS.find((link) => link.name === "YouTube")!.url;
       </p>
 
       <p class="text-lg">
-        Today, I work as a <span itemprop="jobTitle"
-          >{PERSONAL_INFO.corporateRole}</span
-        > at {PERSONAL_INFO.corporateCompany}, writing blog posts and making
-        videos for developers.
+        Today, I work as a{" "}
+        <span itemprop="jobTitle">{PERSONAL_INFO.corporateRole}</span> at{" "}
+        {PERSONAL_INFO.corporateCompany}, writing blog posts and making videos
+        for developers.
       </p>
     </section>
 
     <section class="space-y-4">
       <h2 class="text-text-primary text-2xl font-semibold">How I Got Here</h2>
       <p class="text-lg">
-        In 2016, I rebranded and started a new YouTube channel <a
-          href={YouTube}
-          target="_blank">{SITE_TITLE}</a
-        > while working in retail, and taking another, more serious attempt at studying
-        development. The channel acted as a way for me to manage my own learning,
-        setting a goal of learning a topic completely enough to be able to teach it
-        to others. I also took the opportunity with each video to implement a new
-        editing technique, improving my editing skills as I learned to code.
+        In 2016, I rebranded and started a new YouTube channel{" "}
+        <a href={YouTube} target="_blank">
+          {SITE_TITLE}
+        </a>{" "}
+        while working in retail, and taking another, more serious attempt at
+        studying development. The channel acted as a way for me to manage my own
+        learning, setting a goal of learning a topic completely enough to be
+        able to teach it to others. I also took the opportunity with each video
+        to implement a new editing technique, improving my editing skills as I
+        learned to code.
       </p>
     </section>
 
@@ -96,19 +98,13 @@ const YouTube = SOCIAL_LINKS.find((link) => link.name === "YouTube")!.url;
     <section class="space-y-4">
       <h2 class="text-text-primary text-2xl font-semibold">Find Me Online</h2>
       <ul class="flex flex-wrap gap-x-5 gap-y-2 text-lg">
-        {
-          IDENTITY_PROFILES.map((profile) => (
-            <li>
-              <a
-                href={profile.url}
-                target="_blank"
-                rel="me noopener noreferrer"
-              >
-                {profile.name}
-              </a>
-            </li>
-          ))
-        }
+        {IDENTITY_PROFILES.map((profile) => (
+          <li>
+            <a href={profile.url} target="_blank" rel="me noopener noreferrer">
+              {profile.name}
+            </a>
+          </li>
+        ))}
       </ul>
     </section>
   </div>
