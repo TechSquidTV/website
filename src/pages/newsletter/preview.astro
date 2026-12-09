@@ -1,6 +1,7 @@
 ---
 import ScrollBlur from "@/components/ScrollBlur.astro";
 import { NewBlogPostEmail } from "@/emails/NewBlogPostEmail";
+import { EMAIL_THEME } from "@/emails/theme";
 
 const previewEmail = {
   articleUrl: "https://techsquidtv.com/blog/i-made-an-esp32-on-call-beeper",
@@ -40,7 +41,7 @@ const previewEmail = {
     <meta name="robots" content="noindex" />
     <title>New blog post email preview · TechSquidTV</title>
   </head>
-  <body style="margin: 0; background: var(--background)">
+  <body style={`margin: 0; background: ${EMAIL_THEME.background}`}>
     <NewBlogPostEmail {...previewEmail} />
     <ScrollBlur />
   </body>
