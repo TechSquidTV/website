@@ -38,7 +38,7 @@ const postsWithReadingTime = await Promise.all(
             {tags.map((tag) => (
               <a
                 href={`/blog/tags/${encodeURIComponent(tag)}/`}
-                class="focus-ring border-border text-muted-foreground hover:text-foreground rounded-md border px-3 py-2 text-sm no-underline transition-colors"
+                class="focus-ring border-border text-muted-foreground hover:text-foreground border px-3 py-2 text-sm no-underline transition-colors"
               >
                 #{tag}
               </a>

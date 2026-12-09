@@ -11,6 +11,7 @@ import Footer from "@/components/Footer.astro";
 import FormattedDate from "@/components/FormattedDate.astro";
 import Header from "@/components/Header.astro";
 import ReadingTimeDisplay from "@/components/ReadingTimeDisplay.astro";
+import ScrollBlur from "@/components/ScrollBlur.astro";
 import BlogComments from "@/components/BlogComments.astro";
 import { PERSONAL_INFO, SITE_TITLE } from "@/consts";
 import { OPEN_GRAPH_IMAGE_EXTENSION } from "@/lib/open-graph-theme";
@@ -233,6 +234,7 @@ const githubEditUrl = `https://github.com/TechSquidTV/website/edit/main/${source
       </article>
     </main>
     <Footer />
+    <ScrollBlur />
     <BlogImageLightbox />
   </body>
 </html>

@@ -1,4 +1,5 @@
 ---
+import ScrollBlur from "@/components/ScrollBlur.astro";
 import { NewBlogPostEmail } from "@/emails/NewBlogPostEmail";
 
 const previewEmail = {
@@ -41,5 +42,6 @@ const previewEmail = {
   </head>
   <body style="margin: 0; background: var(--background)">
     <NewBlogPostEmail {...previewEmail} />
+    <ScrollBlur />
   </body>
 </html>
