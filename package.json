@@ -26,7 +26,7 @@
     "discussions:provision": "tsx scripts/sync-blog-discussions.ts --provision",
     "discussions:backfill:prepare": "tsx scripts/sync-blog-discussions.ts --prepare --backfill",
     "discussions:backfill:provision": "tsx scripts/sync-blog-discussions.ts --provision --backfill",
-    "newsletter:publish": "tsx --tsconfig tsconfig.email.json scripts/publish-newsletter-template.tsx",
+    "newsletter:publish": "tsx --tsconfig config/tsconfig.email.json scripts/publish-newsletter-template.tsx",
     "sentry:sync": "bash scripts/sync-sentry-observability.sh"
   },
   "dependencies": {
