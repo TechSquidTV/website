@@ -11,8 +11,10 @@ const baseClasses = [
   "relative mb-6 grid w-full grid-cols-1 items-start gap-2 border px-4 py-3 text-sm",
   {
     "bg-bg-tertiary text-text-primary border-border": variant === "default",
-    "bg-red-950/20 text-red-200 border-red-800/50": variant === "destructive",
-    "bg-blue-950/20 text-blue-200 border-blue-800/50": variant === "info",
+    "bg-[var(--alert-destructive-bg)] text-[var(--alert-destructive-fg)] border-[var(--alert-destructive-border)]":
+      variant === "destructive",
+    "bg-[var(--alert-info-bg)] text-[var(--alert-info-fg)] border-[var(--alert-info-border)]":
+      variant === "info",
   },
   className,
 ];

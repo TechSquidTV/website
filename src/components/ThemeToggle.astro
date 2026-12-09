@@ -1,0 +1,112 @@
+---
+import { Icon } from "astro-icon/components";
+---
+
+<theme-toggle class="inline-flex items-center">
+  <button
+    type="button"
+    class="text-muted-foreground hover:text-foreground focus-ring inline-flex h-10 w-10 cursor-pointer items-center justify-center transition-colors"
+    aria-label="Toggle color theme"
+    title="Toggle color theme"
+  >
+    <Icon name="sun" size={18} class="theme-icon-sun" aria-hidden="true" />
+    <Icon name="moon" size={18} class="theme-icon-moon" aria-hidden="true" />
+  </button>
+</theme-toggle>
+
+<script>
+  import {
+    THEME_STORAGE_KEY,
+    getNextTheme,
+    parseStoredTheme,
+    resolveTheme,
+  } from "@/lib/theme";
+
+  class ThemeToggle extends HTMLElement {
+    private button: HTMLButtonElement | null = null;
+    private readonly media = matchMedia("(prefers-color-scheme: dark)");
+
+    connectedCallback() {
+      this.button = this.querySelector("button");
+      this.button?.addEventListener("click", this.handleClick);
+      this.media.addEventListener("change", this.syncLabel);
+      window.addEventListener("storage", this.handleStorage);
+      this.syncLabel();
+    }
+
+    disconnectedCallback() {
+      this.button?.removeEventListener("click", this.handleClick);
+      this.media.removeEventListener("change", this.syncLabel);
+      window.removeEventListener("storage", this.handleStorage);
+    }
+
+    private getCurrentTheme() {
+      return resolveTheme(
+        document.documentElement.dataset.theme,
+        this.media.matches,
+      );
+    }
+
+    private syncLabel = () => {
+      if (!this.button) return;
+      const next = getNextTheme(this.getCurrentTheme());
+      const label = `Switch to ${next} mode`;
+      this.button.setAttribute("aria-label", label);
+      this.button.setAttribute("title", label);
+    };
+
+    private handleClick = () => {
+      const next = getNextTheme(this.getCurrentTheme());
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, next);
+      } catch {
+        // Ignore storage errors in restricted browsing contexts.
+      }
+      this.syncLabel();
+    };
+
+    private handleStorage = (event: StorageEvent) => {
+      if (event.key !== THEME_STORAGE_KEY) return;
+      const stored = parseStoredTheme(event.newValue);
+      if (stored) {
+        document.documentElement.dataset.theme = stored;
+      } else {
+        delete document.documentElement.dataset.theme;
+      }
+      this.syncLabel();
+    };
+  }
+
+  if (!customElements.get("theme-toggle")) {
+    customElements.define("theme-toggle", ThemeToggle);
+  }
+</script>
+
+<style>
+  .theme-icon-sun {
+    display: none;
+  }
+
+  .theme-icon-moon {
+    display: block;
+  }
+
+  :global(:root[data-theme="dark"]) .theme-icon-sun {
+    display: block;
+  }
+
+  :global(:root[data-theme="dark"]) .theme-icon-moon {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .theme-icon-sun {
+      display: block;
+    }
+
+    :global(:root:not([data-theme="light"])) .theme-icon-moon {
+      display: none;
+    }
+  }
+</style>

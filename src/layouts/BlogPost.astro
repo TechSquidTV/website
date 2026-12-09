@@ -52,6 +52,7 @@ const ogImage = new URL(
 const githubEditUrl = `https://github.com/TechSquidTV/website/edit/main/${sourceFilePath}`;
 ---
 
+<!doctype html>
 <html lang="en">
   <head>
     <BaseHead
@@ -103,7 +104,7 @@ const githubEditUrl = `https://github.com/TechSquidTV/website/edit/main/${source
               src={heroImage}
               alt={heroImageAlt || title}
               layout="constrained"
-              sizes="(min-width: 768px) 720px, (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)"
+              sizes="(min-width: 893px) 844px, (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)"
               loading="eager"
               fetchpriority="high"
               class="mb-10 h-auto w-full"
@@ -112,7 +113,7 @@ const githubEditUrl = `https://github.com/TechSquidTV/website/edit/main/${source
           )}
           <header class="mb-10">
             <h1
-              class="text-text-primary mb-0 text-4xl leading-tight font-bold md:text-5xl"
+              class="text-text-primary mb-0 text-4xl leading-tight font-bold tracking-tight md:text-5xl"
               itemprop="headline"
             >
               {title}
