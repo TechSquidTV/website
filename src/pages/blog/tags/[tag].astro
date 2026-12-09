@@ -1,11 +1,7 @@
 ---
 import { getCollection } from "astro:content";
-import { ClientRouter } from "astro:transitions";
-import BaseHead from "@/components/BaseHead.astro";
 import BlogPostList from "@/components/BlogPostList.astro";
-import Footer from "@/components/Footer.astro";
-import Header from "@/components/Header.astro";
-import ScrollBlur from "@/components/ScrollBlur.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
 import { SITE_TITLE } from "@/consts";
 import { publishedPostFilter } from "@/utils/blog";
 
@@ -33,29 +29,17 @@ export async function getStaticPaths() {
 const { posts, tag } = Astro.props;
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <BaseHead
-      title={`${tag} Posts - ${SITE_TITLE}`}
-      description={`All posts tagged with ${tag}`}
-    />
-  </head>
-  <body>
-    <ClientRouter />
-    <Header />
-    <main id="main-content" tabindex="-1" class="container-page py-10 sm:py-14">
-      <header class="mb-8">
-        <h1 class="text-foreground mb-2 text-4xl leading-tight font-bold">
-          #{tag}
-        </h1>
-        <p class="text-muted-foreground m-0">
-          {posts.length} post{posts.length !== 1 ? "s" : ""}
-        </p>
-      </header>
-      <BlogPostList posts={posts} />
-    </main>
-    <Footer />
-    <ScrollBlur />
-  </body>
-</html>
+<BaseLayout
+  title={`${tag} Posts - ${SITE_TITLE}`}
+  description={`All posts tagged with ${tag}`}
+>
+  <header class="mb-8">
+    <h1 class="text-foreground mb-2 text-4xl leading-tight font-bold">
+      #{tag}
+    </h1>
+    <p class="text-muted-foreground m-0">
+      {posts.length} post{posts.length !== 1 ? "s" : ""}
+    </p>
+  </header>
+  <BlogPostList posts={posts} />
+</BaseLayout>

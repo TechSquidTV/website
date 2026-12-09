@@ -1,4 +1,4 @@
-<scroll-blur aria-hidden="true">
+<scroll-blur aria-hidden="true" hidden>
   <svg width="0" height="0" focusable="false">
     <defs>
       <filter id="scroll-blur-filter" color-interpolation-filters="sRGB">
@@ -69,11 +69,10 @@
       }
 
       if (strength !== this.strength) {
+        const height = (maxHeight * strength).toFixed(2);
         const blur = (maxBlur * strength).toFixed(2);
-        this.style.setProperty(
-          "--scroll-blur-height",
-          `${maxHeight * strength}px`,
-        );
+        this.hidden = strength === 0;
+        this.style.setProperty("--scroll-blur-height", `${height}px`);
         this.style.setProperty("--scroll-blur-radius", `${blur}px`);
         this.gaussianBlur?.setAttribute("stdDeviation", blur);
         this.strength = strength;
@@ -98,6 +97,10 @@
     pointer-events: none;
   }
 
+  scroll-blur[hidden] {
+    display: none;
+  }
+
   svg {
     position: absolute;
   }
@@ -108,6 +111,7 @@
     background: color-mix(in srgb, var(--background, Canvas) 24%, transparent);
     -webkit-backdrop-filter: blur(var(--scroll-blur-radius, 0px));
     backdrop-filter: blur(var(--scroll-blur-radius, 0px));
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black);
     mask-image: linear-gradient(to bottom, transparent, black);
     content: "";
   }
