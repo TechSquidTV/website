@@ -130,80 +130,76 @@ const services = [
         >
           Start a conversation
         </Button>
-        <Button href="#services" variant="secondary">Explore services</Button>
+        <Button href="#services" variant="secondary">
+          Explore services
+        </Button>
       </div>
     </div>
   </section>
 
   <nav aria-label="Services" class="mb-12" id="services">
     <ul class="grid grid-cols-2 gap-2 sm:grid-cols-4">
-      {
-        services.map((service) => (
-          <li>
-            <a
-              class="border-border focus-ring hover:bg-muted flex h-full items-center gap-3 border px-4 py-3 text-sm font-semibold no-underline transition-colors"
-              href={`#${service.anchor}`}
-            >
-              <Icon name={service.icon} size={20} aria-hidden="true" />
-              {service.title}
-            </a>
-          </li>
-        ))
-      }
+      {services.map((service) => (
+        <li>
+          <a
+            class="border-border focus-ring hover:bg-muted flex h-full items-center gap-3 border px-4 py-3 text-sm font-semibold no-underline transition-colors"
+            href={`#${service.anchor}`}
+          >
+            <Icon name={service.icon} size={20} aria-hidden="true" />
+            {service.title}
+          </a>
+        </li>
+      ))}
     </ul>
   </nav>
 
   <div class="divide-border divide-y">
-    {
-      services.map((service) => (
-        <section class="scroll-mt-24 py-12 sm:py-16" id={service.anchor}>
-          <div class="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12">
-            <div>
-              <div class="flex items-center gap-3">
-                <Icon
-                  name={service.icon}
-                  size={28}
-                  class="text-muted-foreground"
-                  aria-hidden="true"
-                />
-                <h2 class="text-foreground text-3xl font-semibold">
-                  {service.title}
-                </h2>
-              </div>
-              <p class="text-foreground mt-5 text-lg font-medium">
-                {service.summary}
-              </p>
-              <p class="text-muted-foreground mt-3 leading-7">
-                {service.description}
-              </p>
-              <Button
-                href="/contact/"
-                data-sentry-cta="contact"
-                data-sentry-cta-placement="services_section"
-                variant="secondary"
-                size="sm"
-                className="mt-6"
-              >
-                Discuss {service.title.toLowerCase()}
-              </Button>
+    {services.map((service) => (
+      <section class="scroll-mt-24 py-12 sm:py-16" id={service.anchor}>
+        <div class="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12">
+          <div>
+            <div class="flex items-center gap-3">
+              <Icon
+                name={service.icon}
+                size={28}
+                class="text-muted-foreground"
+                aria-hidden="true"
+              />
+              <h2 class="text-foreground text-3xl font-semibold">
+                {service.title}
+              </h2>
             </div>
-
-            <div class="divide-border grid divide-y">
-              {service.offerings.map((offering) => (
-                <article class="py-5 first:pt-0 last:pb-0">
-                  <h3 class="text-foreground font-semibold">
-                    {offering.title}
-                  </h3>
-                  <p class="text-muted-foreground mt-2 text-sm leading-6">
-                    {offering.description}
-                  </p>
-                </article>
-              ))}
-            </div>
+            <p class="text-foreground mt-5 text-lg font-medium">
+              {service.summary}
+            </p>
+            <p class="text-muted-foreground mt-3 leading-7">
+              {service.description}
+            </p>
+            <Button
+              href="/contact/"
+              data-sentry-cta="contact"
+              data-sentry-cta-placement="services_section"
+              variant="secondary"
+              size="sm"
+              className="mt-6"
+            >
+              Discuss {service.title.toLowerCase()}
+            </Button>
           </div>
-        </section>
-      ))
-    }
+
+          <div class="divide-border grid divide-y">
+            {service.offerings.map((offering) => (
+              <article class="py-5 first:pt-0 last:pb-0">
+                <h3 class="text-foreground font-semibold">{offering.title}</h3>
+                <p class="text-muted-foreground mt-2 text-sm leading-6">
+                  {offering.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))}
   </div>
 
   <section class="border-border mt-8 border-t py-8">

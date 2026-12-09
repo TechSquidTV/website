@@ -41,117 +41,115 @@ const headingId = `${nodeId}-heading`;
 const contentId = `${nodeId}-content`;
 ---
 
-{
-  root && !entry ? (
-    <div class="directory-tree not-prose border-border-light bg-bg-code content-block overflow-x-auto rounded-none border p-6 font-mono text-sm sm:p-8">
+{root && !entry ? (
+  <div class="directory-tree not-prose border-border-light bg-bg-code content-block overflow-x-auto rounded-none border p-6 font-mono text-sm sm:p-8">
+    <div
+      class="hs-accordion-treeview-root directory-tree-root"
+      role="tree"
+      aria-label={label}
+      aria-orientation="vertical"
+    >
       <div
-        class="hs-accordion-treeview-root directory-tree-root"
-        role="tree"
-        aria-label={label}
-        aria-orientation="vertical"
+        class="hs-accordion-group"
+        role="group"
+        data-hs-accordion-always-open
       >
-        <div
-          class="hs-accordion-group"
-          role="group"
-          data-hs-accordion-always-open
-        >
-          <Astro.self entry={root} nodeId={nodeId} />
-        </div>
+        <Astro.self entry={root} nodeId={nodeId} />
       </div>
     </div>
-  ) : isDirectory ? (
-    <div
-      class="hs-accordion directory-tree-branch active"
-      role="treeitem"
-      id={nodeId}
-    >
-      <div class="hs-accordion-heading directory-tree-row" id={headingId}>
-        <button
-          class="hs-accordion-toggle directory-tree-toggle"
-          aria-expanded="true"
-          aria-controls={contentId}
-        >
-          <svg
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            aria-hidden="true"
-          >
-            <path d="M3 8h10" />
-            <path class="directory-tree-toggle-add" d="M8 3v10" />
-          </svg>
-          <span class="sr-only">Toggle {currentEntry.name}</span>
-        </button>
-        <div class="directory-tree-label">
-          <svg
-            class="directory-tree-icon"
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.25"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M1.75 4.75h4l1.25-1.5h3.5l1.5 1.5v7.5H1.75z" />
-            <path d="M1.75 6.25H14.25" />
-          </svg>
-          <span class="directory-tree-name">{currentEntry.name}/</span>
-          {currentEntry.description && (
-            <span class="directory-tree-description">
-              {currentEntry.description}
-            </span>
-          )}
-        </div>
-      </div>
-      <div
-        id={contentId}
-        class="hs-accordion-content directory-tree-content w-full overflow-hidden transition-[height] duration-300"
-        role="group"
-        aria-labelledby={headingId}
+  </div>
+) : isDirectory ? (
+  <div
+    class="hs-accordion directory-tree-branch active"
+    role="treeitem"
+    id={nodeId}
+  >
+    <div class="hs-accordion-heading directory-tree-row" id={headingId}>
+      <button
+        class="hs-accordion-toggle directory-tree-toggle"
+        aria-expanded="true"
+        aria-controls={contentId}
       >
-        {currentEntry.children.length > 0 && (
-          <div
-            class="hs-accordion-group directory-tree-children"
-            role="group"
-            data-hs-accordion-always-open
-          >
-            {currentEntry.children.map((child, index) => (
-              <Astro.self entry={child} nodeId={`${nodeId}-${index}`} />
-            ))}
-          </div>
+        <svg
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M3 8h10" />
+          <path class="directory-tree-toggle-add" d="M8 3v10" />
+        </svg>
+        <span class="sr-only">Toggle {currentEntry.name}</span>
+      </button>
+      <div class="directory-tree-label">
+        <svg
+          class="directory-tree-icon"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.25"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M1.75 4.75h4l1.25-1.5h3.5l1.5 1.5v7.5H1.75z" />
+          <path d="M1.75 6.25H14.25" />
+        </svg>
+        <span class="directory-tree-name">{currentEntry.name}/</span>
+        {currentEntry.description && (
+          <span class="directory-tree-description">
+            {currentEntry.description}
+          </span>
         )}
       </div>
     </div>
-  ) : (
-    <div class="directory-tree-file" role="treeitem">
-      <div class="directory-tree-row">
-        <span class="directory-tree-toggle" aria-hidden="true" />
-        <div class="directory-tree-label">
-          <svg
-            class="directory-tree-icon"
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.25"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M3.25 1.75h5l3 3v9.5h-8z" />
-            <path d="M8.25 1.75v3h3" />
-          </svg>
-          <span class="directory-tree-name">{currentEntry.name}</span>
-          {currentEntry.description && (
-            <span class="directory-tree-description">
-              {currentEntry.description}
-            </span>
-          )}
+    <div
+      id={contentId}
+      class="hs-accordion-content directory-tree-content w-full overflow-hidden transition-[height] duration-300"
+      role="group"
+      aria-labelledby={headingId}
+    >
+      {currentEntry.children.length > 0 && (
+        <div
+          class="hs-accordion-group directory-tree-children"
+          role="group"
+          data-hs-accordion-always-open
+        >
+          {currentEntry.children.map((child, index) => (
+            <Astro.self entry={child} nodeId={`${nodeId}-${index}`} />
+          ))}
         </div>
+      )}
+    </div>
+  </div>
+) : (
+  <div class="directory-tree-file" role="treeitem">
+    <div class="directory-tree-row">
+      <span class="directory-tree-toggle" aria-hidden="true" />
+      <div class="directory-tree-label">
+        <svg
+          class="directory-tree-icon"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.25"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3.25 1.75h5l3 3v9.5h-8z" />
+          <path d="M8.25 1.75v3h3" />
+        </svg>
+        <span class="directory-tree-name">{currentEntry.name}</span>
+        {currentEntry.description && (
+          <span class="directory-tree-description">
+            {currentEntry.description}
+          </span>
+        )}
       </div>
     </div>
-  )
-}
+  </div>
+)}
 
 <script>
   import HSAccordion from "@preline/accordion/non-auto.mjs";

@@ -16,9 +16,7 @@ const { title, subtitle, centered = false, className = "" } = Astro.props;
 	${className}
 `}
 >
-  <h1
-    class="text-text-primary mb-3 text-4xl leading-tight font-bold md:text-5xl"
-  >
+  <h1 class="text-text-primary mb-3 text-4xl leading-tight font-bold md:text-5xl">
     {title}
   </h1>
   {subtitle && <h2 class="text-accent text-xl font-medium">{subtitle}</h2>}

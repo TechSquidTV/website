@@ -39,11 +39,13 @@ const fallbackText = text || getArticleTitle(url);
     target="_blank"
     rel="noopener noreferrer"
     class="wiki-link"
-    aria-label={tooltip
-      ? `${hasSlotContent ? "Wikipedia link" : fallbackText} - ${tooltip}`
-      : hasSlotContent
-        ? "Wikipedia link"
-        : fallbackText}
+    aria-label={
+      tooltip
+        ? `${hasSlotContent ? "Wikipedia link" : fallbackText} - ${tooltip}`
+        : hasSlotContent
+          ? "Wikipedia link"
+          : fallbackText
+    }
   >
     {hasSlotContent ? <slot /> : fallbackText}
   </a>

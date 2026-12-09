@@ -8,34 +8,32 @@ interface Props {
 const { sources } = Astro.props;
 ---
 
-{
-  sources.length > 0 && (
-    <section
-      class="sources content-divider mt-12 border-t pt-5"
-      aria-labelledby="sources-heading"
-    >
-      <h2 id="sources-heading" class="m-0 text-lg leading-none font-semibold">
-        Sources
-      </h2>
-      <ol class="sources-list" role="list">
-        {sources.map((source, index) => (
-          <li
-            itemprop="citation"
-            itemscope
-            itemtype="https://schema.org/CreativeWork"
-          >
-            <span class="source-number" aria-hidden="true">
-              [{index + 1}]
-            </span>
-            <a itemprop="url" href={source.url} target="_blank" rel="noopener">
-              <span itemprop="name">{source.title}</span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </section>
-  )
-}
+{sources.length > 0 && (
+  <section
+    class="sources content-divider mt-12 border-t pt-5"
+    aria-labelledby="sources-heading"
+  >
+    <h2 id="sources-heading" class="m-0 text-lg leading-none font-semibold">
+      Sources
+    </h2>
+    <ol class="sources-list" role="list">
+      {sources.map((source, index) => (
+        <li
+          itemprop="citation"
+          itemscope
+          itemtype="https://schema.org/CreativeWork"
+        >
+          <span class="source-number" aria-hidden="true">
+            [{index + 1}]
+          </span>
+          <a itemprop="url" href={source.url} target="_blank" rel="noopener">
+            <span itemprop="name">{source.title}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+)}
 
 <style>
   .sources {

@@ -28,60 +28,56 @@ const {
 ---
 
 <ul class="m-0 list-none p-0">
-  {
-    posts.map((post, index) => {
-      const isFeatured = featured && index === 0;
-      const showsHeroImage = showFeaturedImage && index < imageLimit;
-      const slug = post.data.slug || post.id;
+  {posts.map((post, index) => {
+    const isFeatured = featured && index === 0;
+    const showsHeroImage = showFeaturedImage && index < imageLimit;
+    const slug = post.data.slug || post.id;
 
-      return (
-        <li
-          class={
-            isFeatured
-              ? "pb-10 sm:pb-12"
-              : "border-border border-t py-6 sm:py-8"
-          }
-        >
-          <article>
-            <a
-              href={`/blog/${slug}/`}
-              class="focus-ring group block no-underline"
-            >
-              <div class="min-w-0 flex-1">
-                <div class="text-muted-foreground flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-                  <FormattedDate date={post.data.publishDate} />
-                  {post.readingTime?.minutesRead && (
-                    <span aria-hidden="true">·</span>
-                  )}
-                  <ReadingTimeDisplay
-                    minutesRead={post.readingTime?.minutesRead}
-                    className="text-sm"
-                  />
-                </div>
-                <h2
-                  class={`text-foreground group-hover:text-primary mt-2 mb-0 leading-tight font-semibold transition-colors ${isFeatured ? "text-3xl sm:text-4xl" : "text-xl sm:text-2xl"}`}
-                >
-                  {post.data.title}
-                </h2>
-              </div>
-              {showsHeroImage && post.data.heroImage && (
-                <Image
-                  width={844}
-                  height={422}
-                  src={post.data.heroImage}
-                  alt={post.data.heroImageAlt || ""}
-                  class="border-border mt-5 w-full border object-cover"
-                  layout="constrained"
-                  sizes="(min-width: 893px) 844px, (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)"
-                  loading={isFeatured ? "eager" : "lazy"}
-                  fetchpriority={isFeatured ? "high" : "auto"}
-                  transition:name={`hero-${slug}`}
+    return (
+      <li
+        class={
+          isFeatured ? "pb-10 sm:pb-12" : "border-border border-t py-6 sm:py-8"
+        }
+      >
+        <article>
+          <a
+            href={`/blog/${slug}/`}
+            class="focus-ring group block no-underline"
+          >
+            <div class="min-w-0 flex-1">
+              <div class="text-muted-foreground flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+                <FormattedDate date={post.data.publishDate} />
+                {post.readingTime?.minutesRead && (
+                  <span aria-hidden="true">·</span>
+                )}
+                <ReadingTimeDisplay
+                  minutesRead={post.readingTime?.minutesRead}
+                  className="text-sm"
                 />
-              )}
-            </a>
-          </article>
-        </li>
-      );
-    })
-  }
+              </div>
+              <h2
+                class={`text-foreground group-hover:text-primary mt-2 mb-0 leading-tight font-semibold transition-colors ${isFeatured ? "text-3xl sm:text-4xl" : "text-xl sm:text-2xl"}`}
+              >
+                {post.data.title}
+              </h2>
+            </div>
+            {showsHeroImage && post.data.heroImage && (
+              <Image
+                width={844}
+                height={422}
+                src={post.data.heroImage}
+                alt={post.data.heroImageAlt || ""}
+                class="border-border mt-5 w-full border object-cover"
+                layout="constrained"
+                sizes="(min-width: 893px) 844px, (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)"
+                loading={isFeatured ? "eager" : "lazy"}
+                fetchpriority={isFeatured ? "high" : "auto"}
+                transition:name={`hero-${slug}`}
+              />
+            )}
+          </a>
+        </article>
+      </li>
+    );
+  })}
 </ul>

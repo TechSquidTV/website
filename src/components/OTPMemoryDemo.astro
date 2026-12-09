@@ -17,46 +17,48 @@ const { linked = false } = Astro.props;
       role="grid"
       aria-label="128 programmable fuses, 8 rows and 16 columns"
     >
-      {
-        Array.from({ length: 8 }, (_, row) => (
-          <div role="row">
-            {Array.from({ length: 16 }, (_, column) => {
-              const bit = row * 16 + column;
-              return (
-                <div role="gridcell">
-                  <button
-                    type="button"
-                    data-bit={bit}
-                    disabled
-                    tabindex={bit === 0 ? 0 : -1}
-                    aria-label={`Bit ${bit}, row ${row + 1}, column ${column + 1}: intact, 0. Burn fuse.`}
-                  >
-                    /
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-        ))
-      }
+      {Array.from({ length: 8 }, (_, row) => (
+        <div role="row">
+          {Array.from({ length: 16 }, (_, column) => {
+            const bit = row * 16 + column;
+            return (
+              <div role="gridcell">
+                <button
+                  type="button"
+                  data-bit={bit}
+                  disabled
+                  tabindex={bit === 0 ? 0 : -1}
+                  aria-label={`Bit ${bit}, row ${row + 1}, column ${column + 1}: intact, 0. Burn fuse.`}
+                >
+                  /
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      ))}
     </div>
   </div>
   <div class="otp-readout">
     <span class="otp-key-label">{linked ? "HUK · 128-bit" : "AES-128"}</span>
     <output
-      aria-label={linked
-        ? "Simulated hardware unique key in hexadecimal"
-        : "AES-128 key in hexadecimal"}
+      aria-label={
+        linked
+          ? "Simulated hardware unique key in hexadecimal"
+          : "AES-128 key in hexadecimal"
+      }
     >
-      {Array.from({ length: 4 }, () => <span data-key-group>00000000</span>)}
+      {Array.from({ length: 4 }, () => (
+        <span data-key-group>00000000</span>
+      ))}
     </output>
   </div>
   <div class="otp-actions">
-    <button type="button" data-provision disabled
-      >{linked ? "Provision device" : "Provision random key"}</button
-    >
-    <button type="button" data-replace disabled
-      ><svg
+    <button type="button" data-provision disabled>
+      {linked ? "Provision device" : "Provision random key"}
+    </button>
+    <button type="button" data-replace disabled>
+      <svg
         width="15"
         height="15"
         viewBox="0 0 24 24"
@@ -66,10 +68,12 @@ const { linked = false } = Astro.props;
         stroke-linecap="round"
         stroke-linejoin="round"
         aria-hidden="true"
-        ><path d="M20 7v5h-5M4 17v-5h5"></path><path
-          d="M6 6a8 8 0 0 1 13 3l1 3M4 12l1 3a8 8 0 0 0 13 3"></path></svg
-      >Replace SoC</button
-    >
+      >
+        <path d="M20 7v5h-5M4 17v-5h5"></path>
+        <path d="M6 6a8 8 0 0 1 13 3l1 3M4 12l1 3a8 8 0 0 0 13 3"></path>
+      </svg>
+      Replace SoC
+    </button>
   </div>
   <p class="sr-only" role="status" data-status></p>
   <noscript>Enable JavaScript to use this demo.</noscript>
