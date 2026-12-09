@@ -1,18 +1,14 @@
 ---
 import { render } from "astro:content";
 import { YouTube } from "@astro-community/astro-embed-youtube";
-import { Icon } from "astro-icon/components";
+import { Image } from "astro:assets";
+import portrait from "@/images/brand/kyle-homepage.png";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Button from "@/components/Button.astro";
 import BlogPostList from "@/components/BlogPostList.astro";
 import NewsletterLink from "@/components/NewsletterLink.astro";
 import savedVideo from "@/lib/latest-youtube-video.json";
-import {
-  SITE_DESCRIPTION,
-  SITE_TAGLINE_LINES,
-  SITE_TITLE,
-  YOUTUBE_CHANNEL_ID,
-} from "@/consts";
+import { SITE_DESCRIPTION, SITE_TITLE, YOUTUBE_CHANNEL_ID } from "@/consts";
 import { getPublishedPosts } from "@/utils/blog";
 
 const posts = await getPublishedPosts(true);
@@ -68,30 +64,46 @@ if (import.meta.env.PROD) {
 ---
 
 <BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
-  <section
-    class="border-border mb-12 border-b pb-8 text-center"
-    aria-labelledby="home-heading"
-  >
-    <p class="section-eyebrow">{SITE_TITLE}</p>
-    <h1
-      id="home-heading"
-      class="text-foreground mx-auto mt-5 max-w-2xl text-4xl leading-tight font-semibold text-balance sm:text-5xl"
-    >
-      {SITE_TAGLINE_LINES[0]}
-    </h1>
-    <p class="text-muted-foreground mx-auto mt-5 max-w-xl text-lg leading-8 first-letter:uppercase">
-      {SITE_TAGLINE_LINES[1]}
-    </p>
-    <div class="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
-      <Button href="/blog/">
-        Explore the blog <span aria-hidden="true">→</span>
-      </Button>
-      <NewsletterLink className="focus-ring text-muted-foreground hover:text-foreground inline-flex items-center gap-2 py-3 text-sm font-medium no-underline transition-colors">
-        <Icon name="email" size={17} aria-hidden="true" />
-        Get the newsletter <span aria-hidden="true">→</span>
-      </NewsletterLink>
-    </div>
-  </section>
+  <div class="home-page">
+    <section class="home-intro" aria-labelledby="home-heading">
+      <div>
+        <h1 id="home-heading">Hi, I'm Kyle.</h1>
+        <p class="home-intro-copy">
+          I write code, tinker with hardware, and get a little too interested in
+          how things work.
+        </p>
+        <p class="home-intro-copy">
+          This is my spot on the web for projects, technical deep dives, and
+          whatever rabbit hole I'm down next. Have a look around.
+        </p>
+        <nav class="home-directory" aria-label="Get to know me">
+          <a href="/about/" class="home-link focus-ring">
+            About me
+          </a>
+          <NewsletterLink className="home-link focus-ring">
+            Newsletter
+          </NewsletterLink>
+          <a href="/rss.xml" class="home-link focus-ring">
+            RSS feed
+          </a>
+        </nav>
+      </div>
+      <figure class="home-portrait">
+        <Image
+          src={portrait}
+          alt="Kyle smiling, wearing a cap and a Bug Slayer shirt"
+          width={400}
+          widths={[200, 400, 600]}
+          sizes="(min-width: 640px) 200px, 160px"
+          format="webp"
+          loading="eager"
+        />
+        <figcaption>
+          Kyle Tryon <span>@TechSquidTV</span>
+        </figcaption>
+      </figure>
+    </section>
+  </div>
 
   <section aria-label="Recent posts">
     <BlogPostList
@@ -144,3 +156,99 @@ if (import.meta.env.PROD) {
     </a>
   </section>
 </BaseLayout>
+
+<style>
+  .home-page {
+    background: var(--home-paper);
+    border: 1px solid var(--home-rule);
+    box-shadow: 5px 5px 0 var(--home-shadow);
+    padding: 0 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .home-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 200px;
+    align-items: start;
+    gap: 1.75rem;
+    padding: 1.75rem 0 2rem;
+  }
+
+  .home-intro h1 {
+    font-size: clamp(2rem, 5vw, 2.6rem);
+    font-weight: 650;
+    line-height: 1.15;
+    color: var(--home-ink);
+  }
+
+  .home-intro-copy {
+    margin-top: 1rem;
+    line-height: 1.65;
+  }
+
+  .home-directory {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.25rem;
+    row-gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .home-portrait {
+    margin-top: 0.3rem;
+    border: 1px solid var(--home-rule);
+    padding: 5px;
+    background: var(--home-paper);
+  }
+
+  .home-portrait img {
+    background: var(--home-portrait-bg);
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .home-portrait figcaption {
+    padding: 0.5rem 0.2rem 0.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.6;
+  }
+
+  .home-portrait figcaption span {
+    display: block;
+    color: var(--muted-foreground);
+  }
+
+  /* Include NewsletterLink while keeping these styles inside the welcome. */
+  .home-page :global(.home-link) {
+    color: var(--home-link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .home-page :global(.home-link:visited) {
+    color: var(--home-visited);
+  }
+
+  .home-page :global(.home-link:hover) {
+    color: var(--home-hover);
+  }
+
+  @media (max-width: 639px) {
+    .home-page {
+      padding-inline: 0.85rem;
+      box-shadow: 3px 3px 0 var(--home-shadow);
+    }
+
+    .home-intro {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+
+    .home-portrait {
+      width: 160px;
+    }
+  }
+</style>

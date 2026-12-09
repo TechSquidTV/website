@@ -71,6 +71,20 @@
   --tracking-caps-md: calc(var(--tracking-normal) + 0.14em);
   --tracking-caps-lg: calc(var(--tracking-normal) + 0.16em);
 
+  /* Personal welcome palette; the rest of the site uses standard surfaces. */
+  --home-ink: var(--foreground);
+  --home-rule: light-dark(#bbb9ad, #494949);
+  --home-paper: light-dark(#fffdf5, #171717);
+  --home-portrait-bg: color-mix(
+    in srgb,
+    rgb(var(--color-gray-light)) 75%,
+    rgb(var(--color-gray))
+  );
+  --home-shadow: light-dark(#e0ded4, #292929);
+  --home-link: var(--foreground);
+  --home-visited: light-dark(#704295, #cbb2eb);
+  --home-hover: var(--muted-foreground);
+
   /* Semantic aliases used by content and components. */
   --site-bg-primary: var(--background);
   --site-bg-secondary: color-mix(in oklch, var(--muted) 55%, var(--background));
