@@ -6,7 +6,7 @@
   "dictionaryDefinitions": [
     {
       "name": "techsquidtv",
-      "path": "./cspell-words.txt",
+      "path": "./config/cspell-words.txt",
       "addWords": true
     }
   ],
