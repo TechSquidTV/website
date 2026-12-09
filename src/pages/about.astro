@@ -35,7 +35,8 @@ const YouTube = SOCIAL_LINKS.find((link) => link.name === "YouTube")!.url;
         src={portrait}
         alt="Kyle smiling, wearing a cap and a Bug Slayer shirt"
         size="xl"
-        className="float-right mb-4 ml-6 max-sm:float-none max-sm:mx-auto max-sm:mb-5 max-sm:block"
+        transitionName="kyle-portrait"
+        className="float-right mb-4 ml-6 bg-(--home-portrait-bg) max-sm:float-none max-sm:mx-auto max-sm:mb-5 max-sm:block max-sm:w-44"
       />
       <p class="text-lg">
         Hi, I'm <span itemprop="name">{PERSONAL_INFO.name}</span>. Also known as{" "}
