@@ -5,6 +5,7 @@ import BaseHead from "@/components/BaseHead.astro";
 import BlogPostList from "@/components/BlogPostList.astro";
 import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
+import ScrollBlur from "@/components/ScrollBlur.astro";
 import { SITE_TITLE } from "@/consts";
 import { publishedPostFilter } from "@/utils/blog";
 
@@ -55,5 +56,6 @@ const { posts, tag } = Astro.props;
       <BlogPostList posts={posts} />
     </main>
     <Footer />
+    <ScrollBlur />
   </body>
 </html>

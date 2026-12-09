@@ -172,7 +172,6 @@
   width: 0.5rem;
   height: 0.5rem;
   border: 1px solid rgba(255, 255, 255, 0.68);
-  border-radius: 50%;
   background: var(--lab-green);
 }
 
@@ -328,7 +327,6 @@
   width: min(84%, 34rem);
   aspect-ratio: 1.88;
   border: 2px solid var(--lab-line-strong);
-  border-radius: 0.25rem;
   background: var(--lab-panel-raised);
 }
 
@@ -383,7 +381,6 @@
   place-items: center;
   overflow: hidden;
   border: 1px solid var(--lab-line-strong);
-  border-radius: 0.15rem;
   background: #263b46;
 }
 
