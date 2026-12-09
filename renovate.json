@@ -3,14 +3,13 @@
   "extends": [
     "config:recommended",
     ":disableDependencyDashboard",
-    "security:minimumReleaseAgeNpm"
+    ":semanticCommitTypeAll(chore)"
   ],
   "enabledManagers": ["npm", "github-actions"],
   "timezone": "America/New_York",
   "schedule": ["* 0-4 * * 6"],
   "configMigration": true,
   "semanticCommits": "enabled",
-  "semanticCommitType": "chore",
   "semanticCommitScope": "deps",
   "labels": ["dependencies"],
   "prConcurrentLimit": 3,

@@ -4,8 +4,5 @@ allowBuilds:
   esbuild: true
   sharp: true
   workerd: true
-minimumReleaseAgeExclude:
-  - astro@7.2.9
-  - sentry@0.44.0
 overrides:
   "@cloudflare/vite-plugin": 1.70.2
