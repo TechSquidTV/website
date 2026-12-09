@@ -43,7 +43,7 @@ const pages: Record<string, PageData> = {
   },
   privacy: {
     title: `Privacy Policy - ${SITE_TITLE}`,
-    description: `Learn how ${SITE_TITLE} handles newsletter information and anonymous site analytics.`,
+    description: `Learn how ${SITE_TITLE} handles newsletter subscriptions, contact messages, and site analytics.`,
   },
   "services/devrel": {
     title: `DevRel Services by ${SITE_TITLE}`,

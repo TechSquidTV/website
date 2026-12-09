@@ -108,13 +108,18 @@ const navLinkClasses = (isActive: boolean, mobile = false): string =>
   </div>
 </header>
 <script>
-  const closeMenu = () => {
+  const closeMenu = (restoreFocus = false) => {
     const mobileMenuBtn = document.getElementById("mobile-menu-btn");
     const mobileMenu = document.getElementById("mobile-menu");
 
-    if (mobileMenuBtn && mobileMenu) {
+    if (
+      mobileMenuBtn &&
+      mobileMenu &&
+      !mobileMenu.classList.contains("hidden")
+    ) {
       mobileMenu.classList.add("hidden");
       mobileMenuBtn.setAttribute("aria-expanded", "false");
+      if (restoreFocus) mobileMenuBtn.focus();
     }
   };
 
@@ -144,6 +149,6 @@ const navLinkClasses = (isActive: boolean, mobile = false): string =>
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeMenu();
+    if (event.key === "Escape") closeMenu(true);
   });
 </script>

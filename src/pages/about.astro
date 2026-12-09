@@ -2,7 +2,7 @@
 import Avatar from "@/components/Avatar.astro";
 import PageHeader from "@/components/PageHeader.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import AvatarImage from "@/images/brand/tstvprofile.png";
+import portrait from "@/images/brand/kyle-homepage.png";
 import {
   IDENTITY_PROFILES,
   PERSONAL_INFO,
@@ -15,7 +15,7 @@ const YouTube = SOCIAL_LINKS.find((link) => link.name === "YouTube")!.url;
 
 <BaseLayout
   title={`About - ${SITE_TITLE}`}
-  description={`Learn about ${PERSONAL_INFO.name}, the developer and educator behind ${SITE_TITLE}`}
+  description={`${PERSONAL_INFO.name} (@${PERSONAL_INFO.username}), self-taught developer and hardware tinkerer behind ${SITE_TITLE}.`}
   structuredDataType="ProfilePage"
 >
   <PageHeader title={`About ${SITE_TITLE}`} />
@@ -32,66 +32,72 @@ const YouTube = SOCIAL_LINKS.find((link) => link.name === "YouTube")!.url;
 
     <section class="space-y-4">
       <Avatar
-        src={AvatarImage}
-        alt={`${PERSONAL_INFO.name} - ${SITE_TITLE}`}
+        src={portrait}
+        alt="Kyle smiling, wearing a cap and a Bug Slayer shirt"
         size="xl"
-        className="float-right mb-4 ml-6 max-sm:float-none max-sm:mx-auto max-sm:mb-5 max-sm:block"
+        transitionName="kyle-portrait"
+        className="float-right mb-4 ml-6 bg-(--home-portrait-bg) max-sm:float-none max-sm:mx-auto max-sm:mb-5 max-sm:block max-sm:w-44"
       />
       <p class="text-lg">
-        I am <span itemprop="name">{PERSONAL_INFO.name}</span>, better known
-        online as{" "}
-        <span itemprop="alternateName">@{PERSONAL_INFO.username}</span>.
+        Hi, I'm <span itemprop="name">{PERSONAL_INFO.name}</span>. Also known as{" "}
+        <span itemprop="alternateName">@{PERSONAL_INFO.username}</span> online.
       </p>
 
       <p class="text-lg">
-        I'm a self-taught developer who grew up at the dawn of the internet with
-        a computer and a curiosity for how things worked.
+        I'm a self-taught developer from NJ, who grew up with the internet and
+        curiosity about how things worked.
       </p>
 
       <p class="text-lg">
-        On {SITE_TITLE}, I turn that curiosity into practical technical
-        explainers about the systems behind modern software: media delivery,
-        security, developer tools, and the internet itself.
+        After a short YouTube career, I started working in the San Francisco
+        tech scene remotely.
       </p>
 
       <p class="text-lg">
-        Today, I work as a{" "}
+        Currently, I work as a{" "}
         <span itemprop="jobTitle">{PERSONAL_INFO.corporateRole}</span> at{" "}
-        {PERSONAL_INFO.corporateCompany}, writing blog posts and making videos
-        for developers.
+        {PERSONAL_INFO.corporateCompany}, writing posts and making videos for
+        developers about logging and telemetry.
       </p>
     </section>
 
     <section class="space-y-4">
       <h2 class="text-text-primary text-2xl font-semibold">How I Got Here</h2>
       <p class="text-lg">
-        In 2016, I rebranded and started a new YouTube channel{" "}
-        <a href={YouTube} target="_blank">
+        In 2016, I was working in retail and making a more serious attempt at
+        learning to code. That's when I rebranded as{" "}
+        <a href={YouTube} target="_blank" rel="noopener noreferrer">
           {SITE_TITLE}
         </a>{" "}
-        while working in retail, and taking another, more serious attempt at
-        studying development. The channel acted as a way for me to manage my own
-        learning, setting a goal of learning a topic completely enough to be
-        able to teach it to others. I also took the opportunity with each video
-        to implement a new editing technique, improving my editing skills as I
-        learned to code.
+        and started a new YouTube channel.
+      </p>
+      <p class="text-lg">
+        I used the channel to give my studying some structure. For each video, I
+        picked a topic and stuck with it until I understood it well enough to
+        teach someone else. I also tried one new editing technique per video, so
+        I got better at editing while I learned to code.
       </p>
     </section>
 
     <section class="space-y-4">
       <h2 class="text-text-primary text-2xl font-semibold">What I Make</h2>
       <p class="text-lg">
-        I'm a TypeScript developer mostly, but explore a wide range of
-        technologies and disciplines. I make web applications, because they are
-        useful. I also make videos, dabble in 3D modeling, and experiment with
-        hardware, because they are fun.
+        Before AI wrote nearly all of my code, TypeScript was my primary
+        language of choice, with a little Go and C# mixed in.
       </p>
 
       <p class="text-lg">
-        I've been known to go down a rabbit hole of research on interesting and
-        obscure topics, and I think hope I can provide a good balance of
-        practical and entertaining content for developers and makers of all
-        skill levels.
+        I like to build personal apps, and explore concepts through demo
+        projects. One of my favorite throw-away projects is a thermal physics
+        simulator I built for Unity 3D that allowed me to virtually cook a
+        steak, to temperature, on a virtual stovetop, conducting through a
+        virtual cast iron skillet.
+      </p>
+
+      <p class="text-lg">
+        I tend to get sidetracked with new technologies and hobbies, like
+        learning CAD and Blender, and then designing a machine that can clean
+        VHS Tapes. Or preserving and archiving lost media.
       </p>
     </section>
 
