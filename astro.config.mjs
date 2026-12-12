@@ -128,7 +128,11 @@ export default defineConfig({
         optimizeDeps: viteDependencyOptimizerOptions(),
       },
       ssr: {
-        optimizeDeps: viteDependencyOptimizerOptions(),
+        optimizeDeps: {
+          ...viteDependencyOptimizerOptions(),
+          // Resend imports this CommonJS dependency from its ESM entrypoint.
+          include: ["resend > standardwebhooks"],
+        },
       },
     },
     // Sentry injects its middleware into Astro's server graph. Keep both

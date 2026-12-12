@@ -27,6 +27,8 @@ pnpm-debug.log*
 .netlify/
 
 # Local Cloudflare development state
+.cloudflare/
+.dev.vars*
 .wrangler/state/
 .wrangler/deploy/config.json
 .wrangler/tmp/

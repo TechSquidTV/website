@@ -139,7 +139,7 @@ jobs:
             astro-deploy-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
       - run: pnpm check
       - name: Deploy validated site build
-        run: pnpm exec wrangler deploy --config dist/server/wrangler.json
+        run: pnpm exec cf deploy --prebuilt
       - run: pnpm deploy:ops
       - name: Notify IndexNow
         env:

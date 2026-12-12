@@ -1,5 +1,7 @@
 dist
 .astro
+.cloudflare
+.pnpm-store
 node_modules
 pnpm-lock.yaml
 public/vendor

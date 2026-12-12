@@ -1,7 +1,7 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "src/env.d.ts", "**/*"],
-  "exclude": ["dist"],
+  "exclude": ["dist", ".cloudflare"],
   "compilerOptions": {
     "strictNullChecks": true,
     "noUncheckedIndexedAccess": true,

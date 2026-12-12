@@ -8,7 +8,7 @@ as a Cloudflare Worker and uses Resend for its contact and newsletter forms.
 
 ## Requirements
 
-- Node.js 24 or later
+- Node.js 24.22.0 or later in the Node.js 24 release line
 - [pnpm](https://pnpm.io/) 11.9.0 (the version is pinned in `package.json`)
 
 ## Getting started
@@ -25,13 +25,13 @@ The local site is available at `http://localhost:4321`.
 | Command                   | Description                                                             |
 | ------------------------- | ----------------------------------------------------------------------- |
 | `pnpm dev`                | Start the local development server.                                     |
-| `pnpm build`              | Type-check and create a production build in `dist/`.                    |
+| `pnpm build`              | Type-check and create the Cloudflare production build.                  |
 | `pnpm preview`            | Serve the production build locally.                                     |
 | `pnpm test`               | Run unit tests.                                                         |
 | `pnpm check`              | Run formatting, lint, dead-code, spelling, and production-build checks. |
 | `pnpm format`             | Format the repository with Prettier.                                    |
 | `pnpm lint:fix`           | Apply ESLint fixes where available.                                     |
-| `pnpm deploy`             | Build and deploy the Worker with Wrangler.                              |
+| `pnpm deploy`             | Build and deploy the site Worker with `cf`.                             |
 | `pnpm indexnow:submit`    | Submit the site's URLs to IndexNow.                                     |
 | `pnpm newsletter:publish` | Publish the hosted Resend newsletter template.                          |
 | `pnpm sentry:sync`        | Synchronize the managed Sentry dashboard and alerts.                    |
@@ -61,16 +61,14 @@ post.
 
 ## Configuration and deployment
 
-`wrangler.jsonc` defines the production Worker, route, asset binding, and
-rate-limit binding. Secrets and account-specific values are intentionally not
-committed. Configure the following Worker bindings for production forms:
+`cloudflare.config.ts` defines the site Worker, its production route, and its
+form bindings. Astro configures the static assets. `pnpm build` generates the
+Cloudflare deployment output in `.cloudflare/output/v1/`. The separate ops
+Worker uses `wrangler.ops.jsonc` and `pnpm deploy:ops`.
 
-- `RESEND_API_KEY`
-- `RESEND_NEWSLETTER_SEGMENT_ID`
-- `CONTACT_RECIPIENT`
-- `TURNSTILE_SECRET_KEY`
-- `TURNSTILE_HOSTNAMES`
-- `FORM_RATE_LIMITER`
+Set `RESEND_API_KEY`, `RESEND_NEWSLETTER_SEGMENT_ID`, `CONTACT_RECIPIENT`, and
+`TURNSTILE_SECRET_KEY` as Worker secrets in production or in `.dev.vars` for
+local development.
 
 Set `PUBLIC_TURNSTILE_SITE_KEY` when a different Turnstile site key is needed
 for a local or preview environment. Set `SENTRY_AUTH_TOKEN` during a

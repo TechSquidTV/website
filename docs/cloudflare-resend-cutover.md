@@ -8,12 +8,12 @@ The repository now deploys the site as the `techsquidtv-website` Cloudflare Work
 2. Add `techsquidtv.com` as a Cloudflare zone, reproduce the complete record set, and then update Porkbun to Cloudflare's assigned nameservers.
 3. Attach both `techsquidtv.com` and `www.techsquidtv.com` to the Worker. Configure a permanent redirect from `www.techsquidtv.com` to `https://techsquidtv.com/`.
 4. The managed Turnstile widget uses site key `0x4AAAAAAEd_LCHW3k_8fBFt`. Its domain allowlist must include `techsquidtv.com`, `www.techsquidtv.com`, `localhost`, and `127.0.0.1`. Store its secret as `TURNSTILE_SECRET_KEY`. Production only accepts tokens issued for the apex or `www` hostname; use a local `TURNSTILE_HOSTNAMES=localhost,127.0.0.1` override when testing a Worker locally.
-5. Add the remaining production Worker secrets with Wrangler or the Cloudflare dashboard:
+5. Add the remaining production Worker secrets with `cf` or the Cloudflare dashboard:
 
    ```sh
-   wrangler secret put RESEND_API_KEY
-   wrangler secret put RESEND_NEWSLETTER_SEGMENT_ID
-   wrangler secret put CONTACT_RECIPIENT
+   pnpm exec cf workers secrets update RESEND_API_KEY --worker techsquidtv-website
+   pnpm exec cf workers secrets update RESEND_NEWSLETTER_SEGMENT_ID --worker techsquidtv-website
+   pnpm exec cf workers secrets update CONTACT_RECIPIENT --worker techsquidtv-website
    ```
 
    Set `RESEND_NEWSLETTER_SEGMENT_ID` to `4dcd094d-c0bb-4601-9d5b-5aabc22dc99d` and `CONTACT_RECIPIENT` to `contact@techsquidtv.com`.
