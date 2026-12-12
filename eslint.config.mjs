@@ -13,6 +13,7 @@ export default [
   {
     ignores: [
       ".astro/**",
+      ".cloudflare/**",
       ".wrangler/**",
       "dist/**",
       "node_modules/**",

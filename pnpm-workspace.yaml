@@ -4,5 +4,7 @@ allowBuilds:
   esbuild: true
   sharp: true
   workerd: true
-overrides:
-  "@cloudflare/vite-plugin": 1.70.2
+minimumReleaseAgeExclude:
+  - "@astrojs/cloudflare@15.0.0"
+  - "@astrojs/vite-plugin-astro@0.1.6"
+  - astro@7.5.1
