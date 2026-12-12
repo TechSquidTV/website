@@ -101,6 +101,7 @@ Mbits
 microcontroller
 mktorrent
 MQTT
+napi
 nightfox
 noopener
 nuxtjs

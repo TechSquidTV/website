@@ -19,6 +19,10 @@ import sentry from "@sentry/astro";
 
 const uploadSentrySourceMaps = Boolean(process.env.SENTRY_AUTH_TOKEN);
 const isDevServer = process.argv.includes("dev");
+const rustImageService =
+  process.env.ASTRO_IMAGE_SERVICE === "napi"
+    ? (await import("@astrojs/image-napi")).napiImageService()
+    : undefined;
 const viteOptimizerExclusions = [
   "astro",
   "@sentry/astro",
@@ -53,6 +57,14 @@ export default defineConfig({
       ? "http://localhost:4321"
       : "https://techsquidtv.com",
   session: false,
+  ...(rustImageService && {
+    image: {
+      service: {
+        build: rustImageService,
+        runtime: { entrypoint: "@astrojs/cloudflare/image-service-workerd" },
+      },
+    },
+  }),
   experimental: {
     incrementalBuild: true,
   },
@@ -118,7 +130,27 @@ export default defineConfig({
     cacheDir: isDevServer
       ? "node_modules/.vite/dev"
       : "node_modules/.vite/build",
-    plugins: [tailwindcss(), preventAstroComponentDependencyScan()],
+    plugins: [
+      tailwindcss(),
+      preventAstroComponentDependencyScan(),
+      // Let Node load the native binary during prerendering and image transforms.
+      rustImageService && {
+        name: "techsquidtv:externalize-native-image-service",
+        apply: "build",
+        enforce: "pre",
+        applyToEnvironment(environment) {
+          return ["prerender", "astroImageService"].includes(environment.name);
+        },
+        async resolveId(id, importer) {
+          if (id === "@napi-rs/image") {
+            const resolved = await this.resolve(id, importer, {
+              skipSelf: true,
+            });
+            if (resolved) return { ...resolved, external: true };
+          }
+        },
+      },
+    ],
     // Astro 7 configures separate Vite environments. Apply this to both the
     // legacy settings and the runnable environments, otherwise Vite scans
     // every .astro component as an optimizer entry during dev startup.
