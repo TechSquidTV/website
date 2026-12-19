@@ -62,7 +62,7 @@
     "rehype-sanitize": "^6.0.0",
     "rehype-stringify": "^10.0.1",
     "remark-toc": "^9.0.0",
-    "resend": "6.41.0",
+    "resend": "6.44.0",
     "sharp": "^0.35.4",
     "tailwind-merge": "^3.6.0",
     "tailwindcss": "^4.3.3",
@@ -71,18 +71,18 @@
     "unist-util-visit": "^5.1.0",
     "yaml": "^2.9.0"
   },
-  "packageManager": "pnpm@11.29.0+sha512.d913f9b37cd5fe6780052e809774edabb7bdcf69a6e6d9b8fd3b38bc052fa8a7d891b6c201a38fb504a07ffce2e5e8c262ef54fb8f57db62f22d353a30bc8a96",
+  "packageManager": "pnpm@11.29.1+sha512.c13adfdbf6ba9addb9714ca4dc9538819d49c16ed3f142ff1d509c259df825378f6884aa6c673b0c67ded5d08e7ca5e052393a4d638f72ef3981472989836c73",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "cf": "1.1.0",
-    "cspell": "10.6.0",
+    "cspell": "10.7.0",
     "eslint": "^10.9.1",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-astro": "^3.1.0",
     "globals": "^17.11.0",
     "happy-dom": "^21.0.0",
     "knip": "^6.32.3",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "prettier-plugin-astro": "1.1.2",
     "prettier-plugin-tailwindcss": "0.8.1",
     "sentry": "0.51.0",
@@ -90,6 +90,6 @@
     "tw-animate-css": "^1.4.0",
     "typescript-eslint": "^8.68.0",
     "vitest": "4.1.12",
-    "wrangler": "4.169.1"
+    "wrangler": "4.173.1"
   }
 }
