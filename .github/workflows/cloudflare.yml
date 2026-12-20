@@ -140,7 +140,12 @@ jobs:
       - run: pnpm check
       - name: Deploy validated site build
         run: pnpm exec cf deploy --prebuilt
-      - run: pnpm deploy:ops
+      - name: Deploy ops worker
+        run: |
+          # The site deploy above leaves cf build output behind; wrangler
+          # refuses to deploy while it exists.
+          rm -rf .cloudflare/output
+          pnpm deploy:ops
       - name: Notify IndexNow
         env:
           GITHUB_EVENT_BEFORE: ${{ github.event.before }}
